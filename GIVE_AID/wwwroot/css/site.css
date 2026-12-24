@@ -1,0 +1,153 @@
+
+/* =================================
+   GIVE-AID - GLOBAL DESIGN SYSTEM
+================================= */
+
+:root {
+    /* Brand Colors */
+    --primary-green: #02481E;
+    --dark-green: #023219;
+    --accent-green: #07833F;
+    --light-green: #EBFBE1;
+    /* Background Colors */
+    --body-bg: #F8FAF6;
+    --white: #FFFFFF;
+    --soft-green-bg: #F1F9EC;
+    /* Text Colors */
+    --heading-color: #073B20;
+    --text-color: #252B27;
+    --muted-color: #6B756E;
+    /* Borders & Shadows */
+    --border-color: #E7ECE6;
+    --card-shadow: 0 4px 18px rgba(2, 50, 25, 0.08);
+    --hover-shadow: 0 8px 24px rgba(2, 50, 25, 0.13);
+    /* Typography */
+    --font-primary: 'Poppins', sans-serif;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-extrabold: 800;
+    /* Font Sizes */
+    --text-small: 14px;
+    --text-normal: 16px;
+    --text-large: 18px;
+    --heading-small: 24px;
+    --heading-medium: 32px;
+    --heading-large: 48px;
+    /* Spacing */
+    --section-spacing: 80px;
+    --container-width: 1200px;
+    /* Border Radius */
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 22px;
+    --radius-pill: 50px;
+    /* Transitions */
+    --transition: all 0.3s ease;
+}
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    font-size: var(--text-normal);
+    font-weight: var(--font-regular);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    color: var(--heading-color);
+    font-weight: var(--font-bold);
+    line-height: 1.2;
+}
+
+p {
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+/* =================================
+   GLOBAL BUTTONS AND CONTAINER STYLING 
+================================= */
+
+.btn-primary-custom {
+    background-color: var(--accent-green);
+    color: var(--white);
+    border: 1px solid var(--accent-green);
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-semibold);
+    transition: var(--transition);
+}
+
+    .btn-primary-custom:hover {
+        background-color: var(--primary-green);
+        border-color: var(--primary-green);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+.btn-secondary-custom {
+    background-color: var(--white);
+    color: var(--primary-green);
+    border: 1px solid var(--accent-green);
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-semibold);
+    transition: var(--transition);
+}
+
+    .btn-secondary-custom:hover {
+        background-color: var(--light-green);
+        color: var(--dark-green);
+    }
+
+.btn-dark-custom {
+    background-color: var(--dark-green);
+    color: var(--white);
+    border: 1px solid var(--dark-green);
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-semibold);
+    transition: var(--transition);
+}
+
+    .btn-dark-custom:hover {
+        background-color: var(--primary-green);
+        color: var(--white);
+    }
+/* =================================
+   RESPONSIVE BUTTONS
+================================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .btn-primary-custom,
+    .btn-secondary-custom,
+    .btn-dark-custom {
+        padding: 11px 24px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+
+    .btn-primary-custom,
+    .btn-secondary-custom,
+    .btn-dark-custom {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,170 @@
+
+/* =================================
+   PROGRAMME CARD
+================================= */
+
+.programme-card {
+    display: flex;
+    width: 100%;
+    min-height: 160px;
+    height: 100%;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+    .programme-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--hover-shadow);
+    }
+
+/* IMAGE */
+
+.programme-card-image {
+    width: 48%;
+    min-width: 48%;
+    overflow: hidden;
+}
+
+    .programme-card-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 160px;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+.programme-card:hover .programme-card-image img {
+    transform: scale(1.05);
+}
+
+/* CONTENT */
+
+.programme-card-content {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADING */
+
+.programme-card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+    .programme-card-heading i {
+        color: var(--accent-green);
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .programme-card-heading h3 {
+        color: var(--heading-color);
+        font-size: 14px;
+        line-height: 1.3;
+        font-weight: var(--font-semibold);
+        margin: 0;
+    }
+
+/* DESCRIPTION */
+
+.programme-card-description {
+    color: var(--text-color);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+}
+
+/* DATE & LOCATION */
+
+.programme-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 9px;
+    margin-bottom: 10px;
+}
+
+    .programme-card-meta span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted-color);
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .programme-card-meta i {
+        color: var(--accent-green);
+        font-size: 11px;
+    }
+
+/* ACTION BUTTONS */
+
+.programme-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+    .programme-card-actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 10px;
+        padding: 5px 8px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .programme-card {
+        min-height: 160px;
+    }
+
+    .programme-card-content {
+        padding: 10px 8px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .programme-card {
+        min-height: 155px;
+    }
+
+    .programme-card-image {
+        width: 42%;
+        min-width: 42%;
+    }
+
+        .programme-card-image img {
+            min-height: 155px;
+        }
+
+    .programme-card-content {
+        padding: 12px;
+    }
+
+    .programme-card-heading h3 {
+        font-size: 14px;
+    }
+
+    .programme-card-description {
+        font-size: 12px;
+    }
+}

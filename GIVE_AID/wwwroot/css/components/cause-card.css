@@ -1,0 +1,85 @@
+
+/* =================================
+   CAUSE CARD
+================================= */
+.cause-card {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(7, 59, 32, 0.10);
+    border-radius: var(--radius-medium);
+    padding: 20px 10px;
+    text-align: center;
+    height: 100%;
+    transition: var(--transition);
+}
+
+.cause-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--hover-shadow);
+}
+
+/* ICON */
+
+.cause-card-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-green);
+    color: var(--accent-green);
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+/* HEADING */
+
+.cause-card-title {
+    font-size: 15px;
+    font-weight: var(--font-semibold);
+    line-height: 1.4;
+    margin-bottom: 7px;
+}
+
+/* DESCRIPTION */
+
+.cause-card-description {
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* BUTTON */
+
+.cause-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+/* TABLET & MOBILE */
+
+@media (max-width: 768px) {
+    .cause-card {
+        padding: 20px 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cause-card {
+        padding: 20px 14px;
+    }
+
+    .cause-card-title {
+        font-size: 15px;
+    }
+}
+
+```

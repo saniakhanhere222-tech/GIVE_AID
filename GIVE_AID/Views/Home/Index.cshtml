@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
+}
+
+<!-- Hero Carousel -->
+<partial name="_HeroCarousel" />
+
+
+<!-- Statistics Section -->
+<section class="impact-stats">
+    <div class="impact-stats-container">
+
+        <div class="impact-stat">
+            <i class="bi bi-people-fill"></i>
+            <h3>50+</h3>
+            <p>Registered NGOs</p>
+        </div>
+
+        <div class="impact-stat">
+            <i class="bi bi-hand-thumbs-up-fill"></i>
+            <h3>120+</h3>
+            <p>Welfare Programmes</p>
+        </div>
+
+        <div class="impact-stat">
+            <i class="bi bi-heart-fill"></i>
+            <h3>10K+</h3>
+            <p>Active Supporters</p>
+        </div>
+
+        <div class="impact-stat">
+            <i class="bi bi-gift-fill"></i>
+            <h3>2K+</h3>
+            <p>Successful Donations</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Causes Section -->
+<section class="causes-section">
+
+    <div class="causes-heading">
+
+        <h2>Choose a Cause</h2>
+
+        <p>
+            Your donation can bring hope and create a positive change.
+        </p>
+
+    </div>
+
+    <div class="causes-grid">
+
+        <partial name="_CauseCard" />
+        <partial name="_CauseCard" />
+        <partial name="_CauseCard" />
+        <partial name="_CauseCard" />
+        <partial name="_CauseCard" />
+        <partial name="_CauseCard" />
+
+    </div>
+
+</section>
+
+<!-- Programmes Section -->
+<section class="programmes-section">
+
+    <!-- Section Heading -->
+    <div class="programmes-heading">
+        <h2>Our Programmes</h2>
+        <p>Together we work for a better tomorrow.</p>
+    </div>
+
+    <!-- Programme Cards Grid -->
+    <div class="programmes-grid">
+
+        <partial name="_ProgrammeCard" />
+        <partial name="_ProgrammeCard" />
+        <partial name="_ProgrammeCard" />
+
+    </div>
+
+</section>
+
+
+@section Scripts {
+    <script src="~/js/home.js"
+            asp-append-version="true"></script>
+}

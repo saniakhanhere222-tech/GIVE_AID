@@ -1,0 +1,515 @@
+/* ==============================
+   HERO CAROUSEL SECTION 1 HOME
+============================== */
+
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background-color: var(--dark-green);
+}
+
+/* Individual Slides */
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+    .hero-slide.active {
+        opacity: 1;
+        visibility: visible;
+        z-index: 1;
+    }
+
+
+/* Green Overlay */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 90deg, rgba(2, 50, 25, 0.92) 0%, rgba(2, 50, 25, 0.75) 40%, rgba(2, 50, 25, 0.25) 75%, rgba(2, 50, 25, 0.05) 100% );
+}
+
+
+/* Hero Content */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, calc(100% - 100px));
+    margin: 0 auto;
+    color: var(--white);
+}
+
+.hero-subtitle {
+    display: inline-block;
+    color: #C8F0B8;
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.hero-content h1 {
+    color: var(--white);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.hero-content p {
+    max-width: 520px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-normal);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+
+/* Hero Buttons */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+    .hero-buttons a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+
+/* Navigation Arrows */
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+    .hero-arrow:hover {
+        background-color: var(--accent-green);
+        border-color: var(--accent-green);
+    }
+
+.hero-prev {
+    left: 22px;
+}
+
+.hero-next {
+    right: 22px;
+}
+
+
+/* Indicators */
+
+.hero-indicators {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.hero-dot {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+    .hero-dot.active {
+        width: 26px;
+        background-color: var(--white);
+    }
+
+
+/* ==============================
+   RESPONSIVE HERO
+============================== */
+
+@media (max-width: 768px) {
+
+    .hero-carousel {
+        height: 400px;
+    }
+
+    .hero-content {
+        width: calc(100% - 80px);
+    }
+
+        .hero-content h1 {
+            font-size: 34px;
+        }
+
+        .hero-content p {
+            font-size: 14px;
+            max-width: 430px;
+        }
+
+    .hero-subtitle {
+        font-size: 11px;
+    }
+
+    .hero-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .hero-prev {
+        left: 10px;
+    }
+
+    .hero-next {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-carousel {
+        height: 430px;
+    }
+
+    .hero-content {
+        width: calc(100% - 65px);
+    }
+
+        .hero-content h1 {
+            font-size: 30px;
+        }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+}
+
+/* ==============================
+   IMPACT STATISTICS SECTION 2 HOME
+============================== */
+
+.impact-stats {
+    width: 100%;
+    padding: 35px 20px;
+    background-color: var(--light-green);
+}
+
+.impact-stats-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+}
+
+/* Individual Statistics */
+
+.impact-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 20px;
+    position: relative;
+}
+
+    /* Vertical Separators */
+
+    .impact-stat:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background-color: var(--border-color);
+    }
+
+    /* Icons */
+
+    .impact-stat i {
+        font-size: 28px;
+        color: var(--accent-green);
+        margin-bottom: 10px;
+    }
+
+    /* Numbers */
+
+    .impact-stat h3 {
+        color: var(--primary-green);
+        font-size: var(--heading-medium);
+        font-weight: var(--font-bold);
+        margin-bottom: 5px;
+    }
+
+    /* Labels */
+
+    .impact-stat p {
+        color: var(--muted-color);
+        font-size: var(--text-small);
+        font-weight: var(--font-medium);
+        margin-bottom: 0;
+    }
+
+
+/* ==============================
+   RESPONSIVE STAT CARDS
+============================== */
+
+@media (max-width: 768px) {
+
+    .impact-stats {
+        padding: 25px 15px;
+    }
+
+    .impact-stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 25px;
+    }
+
+    .impact-stat:nth-child(2)::after {
+        display: none;
+    }
+
+    .impact-stat h3 {
+        font-size: var(--heading-small);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .impact-stat {
+        padding: 10px;
+    }
+
+        .impact-stat i {
+            font-size: 24px;
+        }
+
+        .impact-stat p {
+            font-size: 12px;
+        }
+}
+
+/* CAUSES GRID -These cards on home section 3 are reusable and needs a grid layout on home page css being done for grid card css is in card specific stylesheet*/
+
+/* =================================
+   CAUSES SECTION
+================================= */
+
+.causes-section {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--body-bg);
+    background-image: url('/images/home/causes_section_bg.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    padding: 32px 0 45px;
+}
+
+/* SECTION HEADING */
+
+.causes-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto 20px;
+    padding: 0 20px;
+}
+
+    .causes-heading h2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        color: var(--heading-color);
+        font-size: 26px;
+        font-weight: var(--font-bold);
+        margin: 0 0 3px;
+    }
+
+        .causes-heading h2::before,
+        .causes-heading h2::after {
+            content: "";
+            width: 90px;
+            height: 1px;
+            background-color: var(--accent-green);
+            opacity: 0.55;
+        }
+
+    .causes-heading p {
+        color: var(--text-color);
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+/* ==============================
+   CAUSES GRID
+================================= */
+
+.causes-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .causes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 768px) {
+    .causes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .causes-heading h2 {
+        font-size: 23px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .causes-section {
+        padding: 28px 0 35px;
+    }
+
+    .causes-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .causes-heading h2 {
+        font-size: 21px;
+        gap: 10px;
+    }
+
+        .causes-heading h2::before,
+        .causes-heading h2::after {
+            width: 35px;
+        }
+
+    .causes-heading p {
+        font-size: 12px;
+    }
+}
+/* =================================
+   PROGRAMMES SECTION
+================================= */
+
+.programmes-section {
+    background-color: var(--white);
+    padding: 35px 20px 45px;
+}
+
+/* SECTION HEADING */
+
+.programmes-heading {
+    text-align: center;
+    margin: 0 auto 20px;
+}
+
+    .programmes-heading h2 {
+        color: var(--heading-color);
+        font-size: 26px;
+        font-weight: var(--font-bold);
+        margin-bottom: 4px;
+    }
+
+    .programmes-heading p {
+        color: var(--muted-color);
+        font-size: 13px;
+        margin: 0;
+    }
+
+/* PROGRAMMES GRID */
+
+.programmes-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .programmes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+
+    .programmes-section {
+        padding: 30px 15px;
+    }
+
+    .programmes-heading {
+        margin-bottom: 18px;
+    }
+
+        .programmes-heading h2 {
+            font-size: 23px;
+        }
+
+    .programmes-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
