@@ -304,6 +304,58 @@ namespace GIVE_AID.Migrations
                         .IsUnique();
 
                     b.ToTable("Ngos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            Address = "Karachi, Sindh",
+                            ContactNumber = "0300-0000001",
+                            Description = "Support for underprivileged children.",
+                            Email = "info@hope.example.com",
+                            IsActive = true,
+                            Name = "Hope Foundation"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Address = "Lahore, Punjab",
+                            ContactNumber = "0300-0000002",
+                            Description = "Quality education for every child.",
+                            Email = "info@education.example.com",
+                            IsActive = true,
+                            Name = "Education for All"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Address = "Islamabad, ICT",
+                            ContactNumber = "0300-0000003",
+                            Description = "Support for differently abled people.",
+                            Email = "info@care.example.com",
+                            IsActive = false,
+                            Name = "Disability Care Trust"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Address = "Multan, Punjab",
+                            ContactNumber = "0300-0000004",
+                            Description = "Skills and opportunities for women.",
+                            Email = "info@women.example.com",
+                            IsActive = true,
+                            Name = "Women Empowerment"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Address = "Peshawar, KPK",
+                            ContactNumber = "0300-0000005",
+                            Description = "Environment and tree plantation projects.",
+                            Email = "info@green.example.com",
+                            IsActive = true,
+                            Name = "Green Future Trust"
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.NgoCause", b =>

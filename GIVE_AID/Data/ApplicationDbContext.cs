@@ -43,5 +43,14 @@ public class ApplicationDbContext : DbContext
         {
             fk.DeleteBehavior = DeleteBehavior.Restrict;
         }
-    }
-}
+
+        // NGOs ka seed data
+        b.Entity<Ngo>().HasData(
+            new Ngo { Id = 101, Name = "Hope Foundation", Email = "info@hope.example.com", ContactNumber = "0300-0000001", Address = "Karachi, Sindh", Description = "Support for underprivileged children.", IsActive = true },
+            new Ngo { Id = 102, Name = "Education for All", Email = "info@education.example.com", ContactNumber = "0300-0000002", Address = "Lahore, Punjab", Description = "Quality education for every child.", IsActive = true },
+            new Ngo { Id = 103, Name = "Disability Care Trust", Email = "info@care.example.com", ContactNumber = "0300-0000003", Address = "Islamabad, ICT", Description = "Support for differently abled people.", IsActive = false },
+            new Ngo { Id = 104, Name = "Women Empowerment", Email = "info@women.example.com", ContactNumber = "0300-0000004", Address = "Multan, Punjab", Description = "Skills and opportunities for women.", IsActive = true },
+            new Ngo { Id = 105, Name = "Green Future Trust", Email = "info@green.example.com", ContactNumber = "0300-0000005", Address = "Peshawar, KPK", Description = "Environment and tree plantation projects.", IsActive = true }
+        );
+    } // OnModelCreating yahan khatam
+}     // class yahan khatam

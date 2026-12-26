@@ -1,0 +1,63 @@
+﻿@* ---------- ADD NGO POPUP ---------- *@
+@model GIVE_AID.Models.AddNgoViewModel
+
+<div class="modal fade" id="addNgoModal" tabindex="-1" aria-labelledby="addNgoTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        @* Save dabane par data AdminController ke CreateNgo (POST) ko jata hai *@
+        <form asp-controller="Admin" asp-action="CreateNgo" method="post" class="modal-content">
+
+            @* ---------- HEADER ---------- *@
+            <div class="modal-header pg-card-header">
+                <h5 class="modal-title text-white" id="addNgoTitle">Add New NGO</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            @* ---------- FORM FIELDS ---------- *@
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label">NGO Name</label>
+                        <input asp-for="Name" class="pg-input" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="pg-input" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ContactNumber" class="form-label">Contact Number</label>
+                        <input asp-for="ContactNumber" class="pg-input" />
+                        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label">Address</label>
+                        <input asp-for="Address" class="pg-input" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="pg-input" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="IsActive" class="form-check-input" />
+                            <label asp-for="IsActive" class="form-check-label">Active</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @* ---------- BUTTONS ---------- *@
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="pg-btn"><i class="bi bi-check-lg"></i> Save NGO</button>
+            </div>
+
+        </form>
+        <!--ye input edit k lye hae q k hum same modal use karrhay hain edit k lye add wala -->
+        <input type="hidden" asp-for="Id" />
+    </div>
+</div>

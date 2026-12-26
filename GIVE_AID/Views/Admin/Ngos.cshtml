@@ -1,0 +1,162 @@
+﻿@* =====================================================
+   NGOs MANAGEMENT PAGE
+   Sections: Breadcrumb, Banner, Messages, Stats,
+             Filters, Table, Modal, Scripts
+===================================================== *@
+
+@* ---------- DATA AUR PAGE SETTINGS ---------- *@
+@model List<GIVE_AID.Models.Entities.Ngo>
+@{
+    ViewData["Title"] = "NGOs Management";
+    var active = Model.Count(n => n.IsActive);   // active NGOs ki ginti
+    var number = 1;                              // table ka serial number
+    // error par controller se wapas aaya form data
+    var addModel = ViewBag.AddNgo as GIVE_AID.Models.AddNgoViewModel;
+}
+
+<div class="pg">
+
+    @* ---------- BREADCRUMB ---------- *@
+    <div class="pg-crumb">
+        <a asp-action="Index"><i class="bi bi-house-door-fill"></i></a>
+        <i class="bi bi-chevron-right"></i><span>Admin Panel</span>
+        <i class="bi bi-chevron-right"></i><strong>NGOs Management</strong>
+    </div>
+
+    <section class="pg-banner">
+
+        <img src="~/images/admin_dashboard/banner_icon.png"
+             alt=""
+             class="pg-banner-icon" />
+
+        <div class="pg-banner-text">
+            <h1>NGOs Management</h1>
+            <p>Manage and oversee all registered NGOs on GIVE-AID.</p>
+        </div>
+
+        <div class="pg-banner-doodle">
+            <span>Stronger Together</span>
+            <i class="bi bi-heart"></i>
+        </div>
+
+    </section>
+
+    @* ---------- SUCCESS / ERROR MESSAGES ---------- *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @* ---------- SUMMARY CARDS ---------- *@
+    <div class="pg-stats">
+        <div class="pg-stat green">
+            <i class="bi bi-building-fill"></i>
+            <div><h2>@Model.Count</h2><p>Total NGOs</p></div>
+        </div>
+        <div class="pg-stat blue">
+            <i class="bi bi-check-circle-fill"></i>
+            <div><h2>@active</h2><p>Active NGOs</p></div>
+        </div>
+        <div class="pg-stat yellow">
+            <i class="bi bi-pause-circle-fill"></i>
+            <div><h2>@(Model.Count - active)</h2><p>Inactive NGOs</p></div>
+        </div>
+    </div>
+
+    @* ---------- SEARCH, FILTER, ADD BUTTON ---------- *@
+    <div class="pg-filters">
+        <input type="search" class="js-search" placeholder="Search by name or email..." />
+        <select class="js-status">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+        @* modal popup kholta hai *@
+        <button type="button" class="pg-btn" data-bs-toggle="modal" data-bs-target="#addNgoModal">
+            <i class="bi bi-plus-lg"></i> Add New NGO
+        </button>
+    </div>
+
+    @* ---------- NGO TABLE ---------- *@
+    <section class="pg-card">
+        <div class="pg-card-header"><i class="bi bi-building-fill"></i> All NGOs</div>
+        <div class="table-responsive">
+            <table class="pg-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>NGO Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @* har NGO ki aik row *@
+                    @foreach (var ngo in Model)
+                    {
+                        @* data- attributes admin.js search/filter ke liye *@
+                        <tr class="js-row" data-text="@($"{ngo.Name} {ngo.Email}".ToLower())"
+                            data-status="@(ngo.IsActive ? "active" : "inactive")">
+                            <td>@(number++)</td>
+                            <td><strong>@ngo.Name</strong></td>
+                            <td>@ngo.Email</td>
+                            <td>@ngo.ContactNumber</td>
+                            <td>@ngo.Address</td>
+                            <td>
+                                <span class="pg-status @(ngo.IsActive ? "active" : "inactive")">
+                                    @(ngo.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td class="text-nowrap">
+                                <div class="d-flex gap-2">
+                                @* EDIT button py _EditNgoModal open hga  *@
+                                <button type="button" class="pg-btn small" data-bs-toggle="modal" data-bs-target="#editNgoModal-@ngo.Id">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </button>
+
+                                @* DELETE: POST form, pehle confirm *@
+                                <form asp-action="DeleteNgo" asp-route-id="@ngo.Id" method="post" class="m-0"
+                                      onsubmit="return confirm('Kya aap ye NGO delete karna chahti hain?');">
+                                    <button type="submit" class="pg-btn small danger">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    @* ---------- RECORD COUNT ---------- *@
+    <p class="pg-count js-count">Showing @Model.Count of @Model.Count NGOs</p>
+</div>
+
+
+@* ---------- ADD NGO MODAL (_AddNgoModal.cshtml) ---------- *@
+<partial name="_AddNgoModal" model="addModel ?? new GIVE_AID.Models.AddNgoViewModel()" />
+
+@foreach (var ngo in Model)
+{
+    <partial name="_EditNgoModal" model="ngo" />
+}
+
+@* ---------- SCRIPTS: validation aur popup dobara kholna ---------- *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+
+    @if (addModel != null)
+    {
+        <script>new bootstrap.Modal('#addNgoModal').show();</script>
+    }
+}

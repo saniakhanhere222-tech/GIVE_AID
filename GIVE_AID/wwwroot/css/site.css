@@ -45,6 +45,16 @@
     --radius-pill: 50px;
     /* Transitions */
     --transition: all 0.3s ease;
+
+    /* Admin sidebar */
+    --sidebar-top: #00552c;
+    --sidebar-bottom: #003c22;
+    --sidebar-active: #249c52;
+    --sidebar-hover: #188447;
+    --sidebar-badge: #148c48;
+    --sidebar-ring: #65ac79;
+    --sidebar-slogan: #7bd58a;
+    --sidebar-logout: #ff8279;
 }
 
 /* =================================

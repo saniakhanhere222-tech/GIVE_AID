@@ -1,0 +1,214 @@
+﻿@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - GIVE-AID Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Google Fonts for dashboard banner decorative text -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <!-- LOGO -->
+            <div class="admin-brand">
+                <img src="~/images/GIVE_AID_logo.png" alt="GIVE-AID Logo" />
+            </div>
+
+            <!-- ADMIN PROFILE -->
+            <div class="admin-sidebar-profile">
+                <div class="admin-sidebar-avatar"><i class="bi bi-person-fill"></i></div>
+                <h3>Admin</h3>
+                <span class="admin-badge"><i class="bi bi-shield-check"></i> Administrator</span>
+            </div>
+            <!-- NAVIGATION -->
+            <nav class="admin-navigation">
+
+                <a class="admin-link @(action == "Index" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Index">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-heading">MANAGEMENT</div>
+
+                <a class="admin-link @(action != null && action.Contains("Ngo") ? "active" : "")"
+                   asp-controller="Admin" asp-action="Ngos">
+                    <i class="bi bi-building-fill"></i>
+                    <span>NGOs Management</span>
+                </a>
+
+                <a class="admin-link @(action == "Causes" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Causes">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                    <span>Donation Causes</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-wallet-fill"></i>
+                    <span>Donations Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-calendar-event-fill"></i>
+                    <span>Programmes Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-people"></i>
+                    <span>Programme Participation</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-handshake-fill"></i>
+                    <span>Partners Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-person-fill"></i>
+                    <span>Members Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>About Us Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-images"></i>
+                    <span>Gallery Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-envelope-fill"></i>
+                    <span>Queries Management</span>
+                </a>
+
+                <a class="admin-link" href="#">
+                    <i class="bi bi-telephone-fill"></i>
+                    <span>Contact Information</span>
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="admin-sidebar-footer">
+                <a href="#" class="admin-logout">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </a>
+
+                <div class="admin-sidebar-message">
+                    <i class="bi bi-heart"></i>
+                    <span>Make a Difference</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+                    <i class="bi bi-list admin-menu-icon"></i>
+
+                    <div class="admin-search">
+                        <input type="search"
+                               placeholder="Search anything..." />
+
+                        <i class="bi bi-search"></i>
+                    </div>
+                </div>
+
+                <div class="admin-topbar-right">
+
+                    <div class="admin-notification">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+
+                    <div class="admin-profile">
+                        <div class="admin-profile-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <span>Admin</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+                <span>© 2026 GIVE-AID. All Rights Reserved.</span>
+
+                <div class="admin-footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#">Terms & Conditions</a>
+                    <span>|</span>
+                    <a href="#">Contact Us</a>
+                </div>
+
+                <div class="admin-social-links">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- this js file supports filter across all admin pages  -->
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿@model GIVE_AID.Models.Entities.Ngo
+
+<div class="modal fade" id="editNgoModal-@Model.Id" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <form asp-controller="Admin" asp-action="EditNgo" method="post" class="modal-content text-start">
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="modal-header pg-card-header">
+                <h5 class="modal-title text-white">Edit NGO</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row g-3">
+                    <label class="col-md-6">
+                        NGO Name
+                        <input name="Name" value="@Model.Name" class="pg-input" required maxlength="150" />
+                    </label>
+                    <label class="col-md-6">
+                        Email
+                        <input type="email" name="Email" value="@Model.Email" class="pg-input" required maxlength="150" />
+                    </label>
+                    <label class="col-md-6">
+                        Contact Number
+                        <input name="ContactNumber" value="@Model.ContactNumber" class="pg-input" required maxlength="20" />
+                    </label>
+                    <label class="col-md-6">
+                        Address
+                        <input name="Address" value="@Model.Address" class="pg-input" required maxlength="250" />
+                    </label>
+                    <label class="col-12">
+                        Description
+                        <textarea name="Description" class="pg-input" rows="3" required>@Model.Description</textarea>
+                    </label>
+                    <div class="col-12">
+                        <label class="form-check">
+                            <input type="checkbox" name="IsActive" value="true" checked="@Model.IsActive" class="form-check-input" />
+                            Active
+                        </label>
+                        @* checkbox untick ho to false jaye *@
+                        <input type="hidden" name="IsActive" value="false" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="pg-btn"><i class="bi bi-check-lg"></i> Update NGO</button>
+            </div>
+        </form>
+    </div>
+</div>
