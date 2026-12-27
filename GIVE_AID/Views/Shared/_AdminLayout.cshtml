@@ -66,8 +66,8 @@
                     <span>NGOs Management</span>
                 </a>
 
-                <a class="admin-link @(action == "Causes" ? "active" : "")"
-                   asp-controller="Admin" asp-action="Causes">
+                <a class="admin-link @(action != null && action.Contains("Cause") ? "active" : "")"
+                   asp-controller="Admin" asp-action="DonationCauses">
                     <i class="bi bi-heart-pulse-fill"></i>
                     <span>Donation Causes</span>
                 </a>

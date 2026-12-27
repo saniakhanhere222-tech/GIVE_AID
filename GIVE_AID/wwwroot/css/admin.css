@@ -610,26 +610,21 @@
         font-size: 13px;
     }
 
-    .pg-stat.green {
+    .pg-stat.green, .pg-stat.blue, .pg-stat.yellow {
         background-color: var(--white);
     }
+    
 
         .pg-stat.green i {
             color: #16803c;
         }
 
-    .pg-stat.blue {
-        background-color: var(--white);
-    }
+  
 
         .pg-stat.blue i {
             color: #0f56b3;
         }
 
-    .pg-stat.yellow {
-        background-color:var(--white);
-        
-    }
 
         .pg-stat.yellow i {
             color: #FFAE42;

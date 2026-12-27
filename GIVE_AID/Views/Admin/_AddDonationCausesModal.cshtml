@@ -1,0 +1,47 @@
+﻿@* ---------- ADD CAUSE POPUP ---------- *@
+@model GIVE_AID.Models.AddCauseViewModel
+
+<div class="modal fade" id="addCauseModal" tabindex="-1" aria-labelledby="addCauseTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <form asp-controller="Admin" asp-action="CreateCause" method="post" class="modal-content" enctype="multipart/form-data">
+
+            <div class="modal-header pg-card-header">
+                <h5 class="modal-title text-white" id="addCauseTitle">Add New Cause</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="Name" class="form-label">Cause Name</label>
+                        <input asp-for="Name" class="pg-input" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="pg-input" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    @* 2) name="icon": controller ke IFormFile? icon se match *@
+                    <label class="col-12">
+                        Icon (khali chhorein to purana rahega)
+                        <input type="file" name="icon" accept=".png,.jpg,.jpeg,.webp" class="pg-input pt-2" />
+                    </label>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="IsActive" class="form-check-input" />
+                            <label asp-for="IsActive" class="form-check-label">Active</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="pg-btn"><i class="bi bi-check-lg"></i> Save Cause</button>
+            </div>
+        </form>
+    </div>
+</div>

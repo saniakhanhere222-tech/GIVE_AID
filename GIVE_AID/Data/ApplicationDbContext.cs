@@ -52,5 +52,16 @@ public class ApplicationDbContext : DbContext
             new Ngo { Id = 104, Name = "Women Empowerment", Email = "info@women.example.com", ContactNumber = "0300-0000004", Address = "Multan, Punjab", Description = "Skills and opportunities for women.", IsActive = true },
             new Ngo { Id = 105, Name = "Green Future Trust", Email = "info@green.example.com", ContactNumber = "0300-0000005", Address = "Peshawar, KPK", Description = "Environment and tree plantation projects.", IsActive = true }
         );
+
+        // Causes ka seed data
+        b.Entity<Cause>().HasData(
+            new Cause { Id = 101, Name = "Children", Description = "Support underprivileged children for a brighter future.", IsActive = true },
+            new Cause { Id = 102, Name = "Education", Description = "Provide quality education for all.", IsActive = true },
+            new Cause { Id = 103, Name = "Disabled", Description = "Support differently abled individuals.", IsActive = true },
+            new Cause { Id = 104, Name = "Women Empowerment", Description = "Empower women through skills and opportunities.", IsActive = false },
+            new Cause { Id = 105, Name = "Youth Development", Description = "Invest in youth for a better tomorrow.", IsActive = true },
+            new Cause { Id = 106, Name = "Elderly Care", Description = "Care and support for senior citizens.", IsActive = true }
+        );
+
     } // OnModelCreating yahan khatam
 }     // class yahan khatam

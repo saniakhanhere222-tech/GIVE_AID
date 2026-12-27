@@ -22,6 +22,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+//es folder main image files nazar aeinge path save hga 
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();

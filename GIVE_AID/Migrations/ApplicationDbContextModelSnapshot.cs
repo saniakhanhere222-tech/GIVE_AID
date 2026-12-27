@@ -114,6 +114,50 @@ namespace GIVE_AID.Migrations
                         .IsUnique();
 
                     b.ToTable("Causes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            Description = "Support underprivileged children for a brighter future.",
+                            IsActive = true,
+                            Name = "Children"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Description = "Provide quality education for all.",
+                            IsActive = true,
+                            Name = "Education"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Description = "Support differently abled individuals.",
+                            IsActive = true,
+                            Name = "Disabled"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Description = "Empower women through skills and opportunities.",
+                            IsActive = false,
+                            Name = "Women Empowerment"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Description = "Invest in youth for a better tomorrow.",
+                            IsActive = true,
+                            Name = "Youth Development"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Description = "Care and support for senior citizens.",
+                            IsActive = true,
+                            Name = "Elderly Care"
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.Donation", b =>

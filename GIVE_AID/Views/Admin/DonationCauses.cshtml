@@ -1,0 +1,126 @@
+﻿@* ---------- DATA AUR PAGE SETTINGS ---------- *@
+@model List<GIVE_AID.Models.Entities.Cause>
+@{
+    ViewData["Title"] = "Donation Causes";
+    var active = Model.Count(c => c.IsActive);
+    var number = 1;
+    var addModel = ViewBag.AddCause as GIVE_AID.Models.AddCauseViewModel;
+}
+
+<div class="pg">
+
+    @* ---------- BREADCRUMB ---------- *@
+    <div class="pg-crumb">
+        <a asp-action="Index"><i class="bi bi-house-door-fill"></i></a>
+        <i class="bi bi-chevron-right"></i><span>Admin Panel</span>
+        <i class="bi bi-chevron-right"></i><strong>Donation Causes</strong>
+    </div>
+
+    @* ---------- BANNER ---------- *@
+    <section class="pg-banner">
+        <img src="~/images/admin_dashboard/banner_icon.png" alt="" class="pg-banner-icon" />
+        <div class="pg-banner-text">
+            <h1>Donation Causes</h1>
+            <p>Manage all donation causes on GIVE-AID.</p>
+        </div>
+    </section>
+
+    @* ---------- MESSAGES ---------- *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @* ---------- SUMMARY CARDS ---------- *@
+    <div class="pg-stats">
+        <div class="pg-stat green">
+            <i class="bi bi-heart-fill"></i>
+            <div><h2>@Model.Count</h2><p>Total Causes</p></div>
+        </div>
+        <div class="pg-stat blue">
+            <i class="bi bi-check-circle-fill"></i>
+            <div><h2>@active</h2><p>Active Causes</p></div>
+        </div>
+        <div class="pg-stat yellow">
+            <i class="bi bi-pause-circle-fill"></i>
+            <div><h2>@(Model.Count - active)</h2><p>Inactive Causes</p></div>
+        </div>
+    </div>
+
+    @* ---------- SEARCH, FILTER, ADD BUTTON ---------- *@
+    <div class="pg-filters">
+        <input type="search" class="js-search" placeholder="Search by name or description..." />
+        <select class="js-status">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+        <button type="button" class="pg-btn" data-bs-toggle="modal" data-bs-target="#addCauseModal">
+            <i class="bi bi-plus-lg"></i> Add New Cause
+        </button>
+    </div>
+
+    @* ---------- CAUSES TABLE ---------- *@
+    <section class="pg-card">
+        <div class="pg-card-header"><i class="bi bi-heart-fill"></i> All Causes</div>
+        <div class="table-responsive">
+            <table class="pg-table">
+                <thead>
+                    <tr><th>#</th><th>Cause Name</th><th>Description</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var cause in Model)
+                    {
+                        <tr class="js-row" data-text="@($"{cause.Name} {cause.Description}".ToLower())"
+                            data-status="@(cause.IsActive ? "active" : "inactive")">
+                            <td>@(number++)</td>
+                            <td><strong>@cause.Name</strong></td>
+                            <td>@cause.Description</td>
+                            <td>
+                                <span class="pg-status @(cause.IsActive ? "active" : "inactive")">
+                                    @(cause.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    @*will open _EditDonationCause.cshtml modal*@
+                                    <button type="button" class="pg-btn small" data-bs-toggle="modal" data-bs-target="#editCauseModal-@cause.Id">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </button>
+
+                                    <form asp-action="DeleteCause" asp-route-id="@cause.Id" method="post" class="m-0"
+                                          onsubmit="return confirm('Kya aap ye cause delete karna chahti hain?');">
+                                        <button type="submit" class="pg-btn small danger">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="pg-count js-count">Showing @Model.Count of @Model.Count records</p>
+</div>
+
+<partial name="_AddDonationCausesModal" model="addModel ?? new GIVE_AID.Models.AddCauseViewModel()" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (addModel != null)
+    {
+        <script>new bootstrap.Modal('#addCauseModal').show();</script>
+    }
+    @foreach (var cause in Model)
+    {
+        <partial name="_EditDonationCause" model="cause" />
+    }
+}

@@ -9,14 +9,16 @@ namespace GIVE_AID.Controllers
     // Admin ke pages ki requests ye controller handle karta hai
     public class AdminController : Controller
     {
-        // database se baat karne wala object
         private readonly ApplicationDbContext dbContext;
+        private readonly IWebHostEnvironment env;
 
-        // Constructor: ASP.NET khud dbContext deta hai (dependency injection)
-        public AdminController(ApplicationDbContext dbContext)
+        public AdminController(ApplicationDbContext dbContext, IWebHostEnvironment env)
         {
             this.dbContext = dbContext;
+            this.env = env;
         }
+
+
 
         // /Admin : dashboard page
         public IActionResult Index() => View();
@@ -128,5 +130,132 @@ namespace GIVE_AID.Controllers
         // NGO list, nayi sab se upar
         private Task<List<Ngo>> GetNgos() =>
             dbContext.Ngos.OrderByDescending(n => n.Id).ToListAsync();
+
+
+        // ========== DONATION CAUSES LIST ==========
+
+        [HttpGet]
+        public async Task<IActionResult> DonationCauses()
+        {
+            return View(await GetCauses());
+        }
+
+        // ========== CREATE CAUSE (Add modal) ==========
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCause(AddCauseViewModel viewModel, IFormFile? icon)
+        {
+            if (await dbContext.Causes.AnyAsync(c => c.Name == viewModel.Name))
+                ModelState.AddModelError("Name", "Ye cause pehle se maujood hai.");
+
+            CheckIcon(icon); // icon ka type aur size
+
+            // error ho to page wapas, popup data ke saath khulega
+            if (!ModelState.IsValid)
+            {
+                ViewBag.AddCause = viewModel;
+                return View(nameof(DonationCauses), await GetCauses());
+            }
+
+            dbContext.Causes.Add(new Cause
+            {
+                Name = viewModel.Name,
+                Description = viewModel.Description,
+                IsActive = viewModel.IsActive,
+                IconPath = icon == null ? null : await SaveIcon(icon)
+            });
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Cause add ho gayi.";
+            return RedirectToAction(nameof(DonationCauses));
+        }
+
+        // ========== EDIT CAUSE (Edit modal) ==========
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditCause(Cause viewModel, IFormFile? icon)
+        {
+            var cause = await dbContext.Causes.FindAsync(viewModel.Id);
+            if (cause == null) return NotFound();
+
+            if (await dbContext.Causes.AnyAsync(c => c.Name == viewModel.Name && c.Id != viewModel.Id))
+                ModelState.AddModelError("Name", "Ye naam kisi aur cause ka hai.");
+
+            CheckIcon(icon);
+
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = string.Join(" ", ModelState.Values
+                    .SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                return RedirectToAction(nameof(DonationCauses));
+            }
+
+            cause.Name = viewModel.Name;
+            cause.Description = viewModel.Description;
+            cause.IsActive = viewModel.IsActive;
+
+            // nayi file ho tab hi icon badlo
+            if (icon != null) cause.IconPath = await SaveIcon(icon);
+
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Cause update ho gayi.";
+            return RedirectToAction(nameof(DonationCauses));
+        }
+
+        // ========== DELETE CAUSE ==========
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteCause(int id)
+        {
+            var cause = await dbContext.Causes.FindAsync(id);
+            if (cause == null) return NotFound();
+
+            // linked record ho to delete nahi hoga
+            if (await dbContext.NgoCauses.AnyAsync(x => x.CauseId == id) ||
+                await dbContext.Programmes.AnyAsync(p => p.CauseId == id) ||
+                await dbContext.Donations.AnyAsync(d => d.CauseId == id))
+            {
+                TempData["Error"] = "Ye cause NGOs, programmes ya donations se linked hai. Isay Inactive kar dein.";
+                return RedirectToAction(nameof(DonationCauses));
+            }
+
+            dbContext.Causes.Remove(cause);
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Cause delete ho gayi.";
+            return RedirectToAction(nameof(DonationCauses));
+        }
+
+        // ========== CAUSE HELPERS ==========
+
+        private Task<List<Cause>> GetCauses() =>
+            dbContext.Causes.OrderByDescending(c => c.Id).ToListAsync();
+
+        // icon khali ho to theek, warna PNG/JPG/WEBP aur 1 MB tak
+        private void CheckIcon(IFormFile? icon)
+        {
+            if (icon == null) return;
+
+            var ext = Path.GetExtension(icon.FileName).ToLower();
+            if (!new[] { ".png", ".jpg", ".jpeg", ".webp" }.Contains(ext) || icon.Length > 1024 * 1024)
+                ModelState.AddModelError("", "Icon PNG, JPG ya WEBP ho aur 1 MB se chhota ho.");
+        }
+
+        // file save karke us ka path wapas deta hai
+        private async Task<string> SaveIcon(IFormFile icon)
+        {
+            var folder = Path.Combine(env.WebRootPath, "images", "causes");
+            Directory.CreateDirectory(folder);
+
+            var fileName = Guid.NewGuid() + Path.GetExtension(icon.FileName).ToLower();
+            using var stream = System.IO.File.Create(Path.Combine(folder, fileName));
+            await icon.CopyToAsync(stream);
+
+            return "/images/causes/" + fileName;
+        }
+
+
+
     }
 }
