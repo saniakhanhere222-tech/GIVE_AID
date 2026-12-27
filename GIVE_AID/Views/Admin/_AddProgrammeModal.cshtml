@@ -1,0 +1,118 @@
+﻿@model GIVE_AID.Models.AddProgrammeViewModel
+
+<div class="modal fade" id="addProgrammeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <form asp-controller="Admin"
+              asp-action="CreateProgramme"
+              method="post"
+              enctype="multipart/form-data"
+              class="modal-content text-start">
+
+            <div class="modal-header pg-card-header">
+                <h5 class="modal-title text-white">Add New Programme</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row g-3">
+
+                    <label class="col-md-6">
+                        Programme Title
+                        <input asp-for="Title" class="pg-input"
+                               placeholder="Enter programme title" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </label>
+
+                    <label class="col-md-6">
+                        Location
+                        <input asp-for="Location" class="pg-input"
+                               placeholder="Enter location" />
+                        <span asp-validation-for="Location" class="text-danger"></span>
+                    </label>
+
+                    <label class="col-md-6">
+                        Select NGO
+                        <select asp-for="NgoId" class="pg-input">
+                            <option value="">Select NGO</option>
+                            @foreach (var ngo in ViewBag.Ngos)
+                            {
+                                <option value="@ngo.Id">@ngo.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="NgoId" class="text-danger"></span>
+                    </label>
+
+                    <label class="col-md-6">
+                        Select Cause
+                        <select asp-for="CauseId" class="pg-input">
+                            <option value="">Select Cause</option>
+                            @foreach (var cause in ViewBag.Causes)
+                            {
+                                <option value="@cause.Id">@cause.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="CauseId" class="text-danger"></span>
+                    </label>
+
+                    <label class="col-12">
+                        Short Description
+                        <textarea asp-for="ShortDescription" class="pg-input"
+                                  rows="2" placeholder="Enter short description"></textarea>
+                        <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                    </label>
+
+                    <label class="col-12">
+                        Full Description
+                        <textarea asp-for="Description" class="pg-input"
+                                  rows="3" placeholder="Enter full description"></textarea>
+                    </label>
+
+                    <label class="col-12">
+                        Programme Image
+                        <input type="file"
+                               name="image"
+                               class="pg-input"
+                               accept=".png,.jpg,.jpeg,.webp" />
+                        <small class="text-muted">
+                            PNG, JPG or WEBP (Maximum 1 MB)
+                        </small>
+                    </label>
+
+                    <label class="col-md-6">
+                        Start Date
+                        <input asp-for="StartDate" type="date" class="pg-input" />
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </label>
+
+                    <label class="col-md-6">
+                        End Date
+                        <input asp-for="EndDate" type="date" class="pg-input" />
+                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                    </label>
+
+                    <div class="col-12">
+                        <label class="form-check">
+                            <input asp-for="IsActive" class="form-check-input" />
+                            Active
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="pg-btn">
+                    <i class="bi bi-plus-lg"></i> Add Programme
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

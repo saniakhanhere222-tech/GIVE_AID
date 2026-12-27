@@ -39,7 +39,7 @@ namespace GIVE_AID.Controllers
         {
             // same email wali NGO pehle se to nahi?
             if (await dbContext.Ngos.AnyAsync(n => n.Email == viewModel.Email))
-                ModelState.AddModelError("Email", "Ye email pehle se registered hai.");
+                ModelState.AddModelError("Email", "This email is already registered");
 
             // error ho to list page wapas, popup data ke saath khulega
             if (!ModelState.IsValid)
@@ -77,7 +77,7 @@ namespace GIVE_AID.Controllers
 
             // ye email kisi DOOSRI NGO ki to nahi?
             if (await dbContext.Ngos.AnyAsync(n => n.Email == viewModel.Email && n.Id != viewModel.Id))
-                ModelState.AddModelError("Email", "Ye email kisi aur NGO ki hai.");
+                ModelState.AddModelError("Email", "This email is already registered with another Ngo.");
 
             // error ho to message ke saath list page par wapas
             if (!ModelState.IsValid)
@@ -115,7 +115,7 @@ namespace GIVE_AID.Controllers
             if (await dbContext.NgoCauses.AnyAsync(x => x.NgoId == id) ||
                 await dbContext.Programmes.AnyAsync(p => p.NgoId == id))
             {
-                TempData["Error"] = "Ye NGO causes ya programmes se linked hai.";
+                TempData["Error"] = "This Ngo is linked with programmes and causes categories";
                 return RedirectToAction(nameof(Ngos));
             }
 
@@ -147,7 +147,7 @@ namespace GIVE_AID.Controllers
         public async Task<IActionResult> CreateCause(AddCauseViewModel viewModel, IFormFile? icon)
         {
             if (await dbContext.Causes.AnyAsync(c => c.Name == viewModel.Name))
-                ModelState.AddModelError("Name", "Ye cause pehle se maujood hai.");
+                ModelState.AddModelError("Name", "This cause already exist");
 
             CheckIcon(icon); // icon ka type aur size
 
@@ -180,7 +180,7 @@ namespace GIVE_AID.Controllers
             if (cause == null) return NotFound();
 
             if (await dbContext.Causes.AnyAsync(c => c.Name == viewModel.Name && c.Id != viewModel.Id))
-                ModelState.AddModelError("Name", "Ye naam kisi aur cause ka hai.");
+                ModelState.AddModelError("Name", "This name has been used with another cause.");
 
             CheckIcon(icon);
 
@@ -217,7 +217,7 @@ namespace GIVE_AID.Controllers
                 await dbContext.Programmes.AnyAsync(p => p.CauseId == id) ||
                 await dbContext.Donations.AnyAsync(d => d.CauseId == id))
             {
-                TempData["Error"] = "Ye cause NGOs, programmes ya donations se linked hai. Isay Inactive kar dein.";
+                TempData["Error"] = "this cause has been linked with programmes or donations.Inactive recommended";
                 return RedirectToAction(nameof(DonationCauses));
             }
 
@@ -239,7 +239,7 @@ namespace GIVE_AID.Controllers
 
             var ext = Path.GetExtension(icon.FileName).ToLower();
             if (!new[] { ".png", ".jpg", ".jpeg", ".webp" }.Contains(ext) || icon.Length > 1024 * 1024)
-                ModelState.AddModelError("", "Icon PNG, JPG ya WEBP ho aur 1 MB se chhota ho.");
+                ModelState.AddModelError("", "Icon should be PNG, JPG or WEBP ho and less than 1mb.");
         }
 
         // file save karke us ka path wapas deta hai
@@ -253,6 +253,204 @@ namespace GIVE_AID.Controllers
             await icon.CopyToAsync(stream);
 
             return "/images/causes/" + fileName;
+        }
+
+
+        // ========== PROGRAMMES LIST ==========
+
+        [HttpGet]
+        public async Task<IActionResult> Programmes()
+        {
+            ViewBag.Ngos = await dbContext.Ngos.OrderBy(n => n.Name).ToListAsync();
+            ViewBag.Causes = await dbContext.Causes.OrderBy(c => c.Name).ToListAsync();
+
+            var programmes = await dbContext.Programmes
+                .Include(p => p.Ngo)
+                .Include(p => p.Cause)
+                .OrderByDescending(p => p.Id)
+                .ToListAsync();
+
+            return View(programmes);
+        }
+
+        // ========== CREATE PROGRAMME ==========
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateProgramme(
+            AddProgrammeViewModel viewModel,
+            IFormFile? image)
+        {
+            // NGO aur Cause selected records exist karte hain?
+            if (!await dbContext.Ngos.AnyAsync(n => n.Id == viewModel.NgoId))
+                ModelState.AddModelError("NgoId", "Please select a valid NGO.");
+
+            if (!await dbContext.Causes.AnyAsync(c => c.Id == viewModel.CauseId))
+                ModelState.AddModelError("CauseId", "Please select a valid Cause.");
+
+            // Date validation
+            if (viewModel.EndDate.HasValue &&
+                viewModel.EndDate.Value < viewModel.StartDate)
+            {
+                ModelState.AddModelError("EndDate", "End date cannot be before start date.");
+            }
+
+            // Image validation
+            CheckProgrammeImage(image);
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.AddProgramme = viewModel;
+                ViewBag.Ngos = await dbContext.Ngos.OrderBy(n => n.Name).ToListAsync();
+                ViewBag.Causes = await dbContext.Causes.OrderBy(c => c.Name).ToListAsync();
+
+                var programmes = await dbContext.Programmes
+                    .Include(p => p.Ngo)
+                    .Include(p => p.Cause)
+                    .OrderByDescending(p => p.Id)
+                    .ToListAsync();
+
+                return View(nameof(Programmes), programmes);
+            }
+
+            var programme = new Programme
+            {
+                NgoId = viewModel.NgoId,
+                CauseId = viewModel.CauseId,
+                Title = viewModel.Title,
+                ShortDescription = viewModel.ShortDescription,
+                Description = viewModel.Description,
+                Location = viewModel.Location,
+                StartDate = viewModel.StartDate,
+                EndDate = viewModel.EndDate,
+                IsActive = viewModel.IsActive,
+
+                // Save uploaded image
+                ImagePath = image == null ? null : await SaveProgrammeImage(image)
+            };
+
+            dbContext.Programmes.Add(programme);
+            await dbContext.SaveChangesAsync();
+
+            TempData["Success"] = "Programme has been added.";
+
+            return RedirectToAction(nameof(Programmes));
+        }
+
+
+
+        // ========== DELETE PROGRAMME ==========
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteProgramme(int id)
+        {
+            var programme = await dbContext.Programmes.FindAsync(id);
+
+            if (programme == null)
+                return NotFound();
+
+            // Check linked participants
+            if (await dbContext.ProgrammeParticipants.AnyAsync(p => p.ProgrammeId == id))
+            {
+                TempData["Error"] = "This program is linked with participants. cannot be deleted";
+                return RedirectToAction(nameof(Programmes));
+            }
+
+            dbContext.Programmes.Remove(programme);
+            await dbContext.SaveChangesAsync();
+
+            TempData["Success"] = "Programme has been deleted";
+
+            return RedirectToAction(nameof(Programmes));
+        }
+
+        // ========== EDIT PROGRAMME ==========
+
+      
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditProgramme(AddProgrammeViewModel viewModel, IFormFile? image) // NEW
+        {
+            var programme = await dbContext.Programmes.FindAsync(viewModel.Id);
+            if (programme == null) return NotFound();
+
+            if (!await dbContext.Ngos.AnyAsync(n => n.Id == viewModel.NgoId))
+                ModelState.AddModelError("NgoId", "Please select a valid NGO.");
+
+            if (!await dbContext.Causes.AnyAsync(c => c.Id == viewModel.CauseId))
+                ModelState.AddModelError("CauseId", "Please select a valid Cause.");
+
+            if (viewModel.EndDate.HasValue && viewModel.EndDate.Value < viewModel.StartDate)
+                ModelState.AddModelError("EndDate", "End date cannot be before start date.");
+
+            CheckProgrammeImage(image); // NEW
+
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = string.Join(" ",
+                    ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                return RedirectToAction(nameof(Programmes));
+            }
+
+            programme.NgoId = viewModel.NgoId;
+            programme.CauseId = viewModel.CauseId;
+            programme.Title = viewModel.Title;
+            programme.ShortDescription = viewModel.ShortDescription;
+            programme.Description = viewModel.Description;
+            programme.Location = viewModel.Location;
+            programme.StartDate = viewModel.StartDate;
+            programme.EndDate = viewModel.EndDate;
+            programme.IsActive = viewModel.IsActive;
+
+            // NEW: nayi image di ho tab hi badlo
+            if (image != null) programme.ImagePath = await SaveProgrammeImage(image);
+
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Programme has been updated.";
+            return RedirectToAction(nameof(Programmes));
+        }
+        // ========== PROGRAMME IMAGE HELPERS ==========
+
+        // Image optional hai, warna PNG/JPG/WEBP aur maximum 1 MB
+        private void CheckProgrammeImage(IFormFile? image)
+        {
+            if (image == null) return;
+
+            var ext = Path.GetExtension(image.FileName).ToLower();
+
+            if (!new[] { ".png", ".jpg", ".jpeg", ".webp" }.Contains(ext)
+                || image.Length > 1024 * 1024)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Programme image should be PNG, JPG or WEBP and less than 1 mb."
+                );
+            }
+        }
+
+        // Image save karke uska path return karta hai
+        private async Task<string> SaveProgrammeImage(IFormFile image)
+        {
+            var folder = Path.Combine(
+                env.WebRootPath,
+                "images",
+                "programmes"
+            );
+
+            Directory.CreateDirectory(folder);
+
+            var fileName = Guid.NewGuid() +
+                           Path.GetExtension(image.FileName).ToLower();
+
+            using var stream = System.IO.File.Create(
+                Path.Combine(folder, fileName)
+            );
+
+            await image.CopyToAsync(stream);
+
+            return "/images/programmes/" + fileName;
         }
 
 

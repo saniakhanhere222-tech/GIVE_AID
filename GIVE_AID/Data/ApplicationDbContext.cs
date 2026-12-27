@@ -63,5 +63,114 @@ public class ApplicationDbContext : DbContext
             new Cause { Id = 106, Name = "Elderly Care", Description = "Care and support for senior citizens.", IsActive = true }
         );
 
+        // Programmes ka seed data
+        b.Entity<Programme>().HasData(
+            new Programme
+            {
+                Id = 101,
+                NgoId = 101,
+                CauseId = 101,
+                Title = "Free Education for Every Child",
+                ShortDescription = "Providing quality education to underprivileged children.",
+                Description = "This programme supports children by providing educational resources, learning facilities and academic guidance.",
+                Location = "Karachi, Sindh",
+                StartDate = new DateTime(2026, 1, 10),
+                EndDate = new DateTime(2026, 6, 30),
+                IsActive = true
+            },
+            new Programme
+            {
+                Id = 102,
+                NgoId = 102,
+                CauseId = 102,
+                Title = "Digital Learning Initiative",
+                ShortDescription = "Helping students develop essential digital skills.",
+                Description = "An educational initiative providing computer training and digital learning opportunities to students.",
+                Location = "Lahore, Punjab",
+                StartDate = new DateTime(2026, 2, 1),
+                EndDate = new DateTime(2026, 8, 31),
+                IsActive = true
+            },
+            new Programme
+            {
+                Id = 103,
+                NgoId = 103,
+                CauseId = 103,
+                Title = "Accessible Learning Support",
+                ShortDescription = "Creating better learning opportunities for disabled individuals.",
+                Description = "Supporting differently abled individuals through accessible educational resources and learning assistance.",
+                Location = "Islamabad, ICT",
+                StartDate = new DateTime(2026, 3, 1),
+                EndDate = null,
+                IsActive = true
+            },
+            new Programme
+            {
+                Id = 104,
+                NgoId = 104,
+                CauseId = 104,
+                Title = "Women Skills Development",
+                ShortDescription = "Empowering women through practical skills and training.",
+                Description = "Providing vocational training and skill development opportunities to help women become financially independent.",
+                Location = "Multan, Punjab",
+                StartDate = new DateTime(2026, 1, 15),
+                EndDate = new DateTime(2026, 5, 30),
+                IsActive = true
+            },
+            new Programme
+            {
+                Id = 105,
+                NgoId = 105,
+                CauseId = 105,
+                Title = "Youth Leadership Programme",
+                ShortDescription = "Developing leadership and teamwork skills among young people.",
+                Description = "Encouraging young people to participate in community activities and develop leadership abilities.",
+                Location = "Peshawar, KPK",
+                StartDate = new DateTime(2026, 4, 1),
+                EndDate = new DateTime(2026, 9, 30),
+                IsActive = true
+            },
+            new Programme
+            {
+                Id = 106,
+                NgoId = 101,
+                CauseId = 106,
+                Title = "Elderly Care and Support",
+                ShortDescription = "Providing care and assistance to senior citizens.",
+                Description = "Supporting elderly people through community care, essential supplies and social support.",
+                Location = "Karachi, Sindh",
+                StartDate = new DateTime(2026, 2, 15),
+                EndDate = null,
+                IsActive = false
+            },
+            new Programme
+            {
+                Id = 107,
+                NgoId = 102,
+                CauseId = 105,
+                Title = "Youth Career Guidance",
+                ShortDescription = "Helping young people explore career and employment opportunities.",
+                Description = "Providing career counselling, mentorship and professional development guidance to young people.",
+                Location = "Lahore, Punjab",
+                StartDate = new DateTime(2026, 5, 1),
+                EndDate = new DateTime(2026, 10, 31),
+                IsActive = true
+            },
+            new Programme
+            {
+                Id = 108,
+                NgoId = 104,
+                CauseId = 102,
+                Title = "Community Education Workshops",
+                ShortDescription = "Organising educational workshops for local communities.",
+                Description = "Offering community-based educational workshops to improve learning access and awareness.",
+                Location = "Multan, Punjab",
+                StartDate = new DateTime(2026, 3, 15),
+                EndDate = new DateTime(2026, 7, 15),
+                IsActive = false
+            }
+        );
+
+
     } // OnModelCreating yahan khatam
 }     // class yahan khatam

@@ -1,0 +1,155 @@
+﻿@model GIVE_AID.Models.Entities.Programme
+
+<div class="modal fade" id="editProgrammeModal-@Model.Id"
+     tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <form asp-controller="Admin"
+              asp-action="EditProgramme"
+              method="post"
+              enctype="multipart/form-data"
+              class="modal-content text-start">
+
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="modal-header pg-card-header">
+                <h5 class="modal-title text-white">Edit Programme</h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row g-3">
+
+                    <label class="col-md-6">
+                        Programme Title
+                        <input type="text" name="Title"
+                               value="@Model.Title"
+                               class="pg-input"
+                               maxlength="150" required />
+                    </label>
+
+                    <label class="col-md-6">
+                        Location
+                        <input type="text" name="Location"
+                               value="@Model.Location"
+                               class="pg-input"
+                               maxlength="150" required />
+                    </label>
+
+                    <label class="col-md-6">
+                        Select NGO
+                        <select name="NgoId" class="pg-input" required>
+                            <option value="">Select NGO</option>
+                            @foreach (var ngo in ViewBag.Ngos)
+                            {
+                                <option value="@ngo.Id"
+                                        selected="@(ngo.Id == Model.NgoId)">
+                                    @ngo.Name
+                                </option>
+                            }
+                        </select>
+                    </label>
+
+                    <label class="col-md-6">
+                        Select Cause
+                        <select name="CauseId" class="pg-input" required>
+                            <option value="">Select Cause</option>
+                            @foreach (var cause in ViewBag.Causes)
+                            {
+                                <option value="@cause.Id"
+                                        selected="@(cause.Id == Model.CauseId)">
+                                    @cause.Name
+                                </option>
+                            }
+                        </select>
+                    </label>
+
+                    <label class="col-12">
+                        Short Description
+                        <textarea name="ShortDescription"
+                                  class="pg-input"
+                                  rows="2"
+                                  maxlength="250"
+                                  required>@Model.ShortDescription</textarea>
+                    </label>
+
+                    <label class="col-12">
+                        Full Description
+                        <textarea name="Description"
+                                  class="pg-input"
+                                  rows="3">@Model.Description</textarea>
+                    </label>
+
+                    <label class="col-12">
+                        Programme Image
+
+                        @if (!string.IsNullOrEmpty(Model.ImagePath))
+                        {
+                            <div class="mb-2">
+                                <img src="@Model.ImagePath"
+                                     alt="Programme Image"
+                                     style="width: 120px; height: 90px; object-fit: cover; border-radius: 8px;" />
+                            </div>
+                        }
+
+                        <input type="file"
+                               name="image"
+                               class="pg-input"
+                               accept=".png,.jpg,.jpeg,.webp" />
+
+                        <small class="text-muted">
+                            Upload a new image to replace the existing one.
+                            PNG, JPG or WEBP (Maximum 1 MB).
+                        </small>
+                    </label>
+
+                    <label class="col-md-6">
+                        Start Date
+                        <input type="date" name="StartDate"
+                               value="@Model.StartDate.ToString("yyyy-MM-dd")"
+                               class="pg-input" required />
+                    </label>
+
+                    <label class="col-md-6">
+                        End Date
+                        <input type="date" name="EndDate"
+                               value="@Model.EndDate?.ToString("yyyy-MM-dd")"
+                               class="pg-input" />
+                    </label>
+
+                    <div class="col-12">
+                        <label class="form-check">
+                            <input type="checkbox"
+                                   name="IsActive"
+                                   value="true"
+                                   class="form-check-input"
+                                   checked="@Model.IsActive" />
+                            <input type="hidden" name="IsActive" value="false" />
+                            Active
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="pg-btn">
+                    <i class="bi bi-check-lg"></i> Update Programme
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

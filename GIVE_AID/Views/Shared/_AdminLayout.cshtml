@@ -77,7 +77,8 @@
                     <span>Donations Management</span>
                 </a>
 
-                <a class="admin-link" href="#">
+                <a class="admin-link @(action != null && action.Contains("Programme") ? "active" : "")"
+                   asp-controller="Admin" asp-action="Programmes">
                     <i class="bi bi-calendar-event-fill"></i>
                     <span>Programmes Management</span>
                 </a>

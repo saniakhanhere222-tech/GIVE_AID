@@ -501,6 +501,110 @@ namespace GIVE_AID.Migrations
                     b.HasIndex("NgoId");
 
                     b.ToTable("Programmes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            CauseId = 101,
+                            Description = "This programme supports children by providing educational resources, learning facilities and academic guidance.",
+                            EndDate = new DateTime(2026, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            Location = "Karachi, Sindh",
+                            NgoId = 101,
+                            ShortDescription = "Providing quality education to underprivileged children.",
+                            StartDate = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Free Education for Every Child"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CauseId = 102,
+                            Description = "An educational initiative providing computer training and digital learning opportunities to students.",
+                            EndDate = new DateTime(2026, 8, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            Location = "Lahore, Punjab",
+                            NgoId = 102,
+                            ShortDescription = "Helping students develop essential digital skills.",
+                            StartDate = new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Digital Learning Initiative"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CauseId = 103,
+                            Description = "Supporting differently abled individuals through accessible educational resources and learning assistance.",
+                            IsActive = true,
+                            Location = "Islamabad, ICT",
+                            NgoId = 103,
+                            ShortDescription = "Creating better learning opportunities for disabled individuals.",
+                            StartDate = new DateTime(2026, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Accessible Learning Support"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            CauseId = 104,
+                            Description = "Providing vocational training and skill development opportunities to help women become financially independent.",
+                            EndDate = new DateTime(2026, 5, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            Location = "Multan, Punjab",
+                            NgoId = 104,
+                            ShortDescription = "Empowering women through practical skills and training.",
+                            StartDate = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Women Skills Development"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            CauseId = 105,
+                            Description = "Encouraging young people to participate in community activities and develop leadership abilities.",
+                            EndDate = new DateTime(2026, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            Location = "Peshawar, KPK",
+                            NgoId = 105,
+                            ShortDescription = "Developing leadership and teamwork skills among young people.",
+                            StartDate = new DateTime(2026, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Youth Leadership Programme"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            CauseId = 106,
+                            Description = "Supporting elderly people through community care, essential supplies and social support.",
+                            IsActive = false,
+                            Location = "Karachi, Sindh",
+                            NgoId = 101,
+                            ShortDescription = "Providing care and assistance to senior citizens.",
+                            StartDate = new DateTime(2026, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Elderly Care and Support"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            CauseId = 105,
+                            Description = "Providing career counselling, mentorship and professional development guidance to young people.",
+                            EndDate = new DateTime(2026, 10, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            Location = "Lahore, Punjab",
+                            NgoId = 102,
+                            ShortDescription = "Helping young people explore career and employment opportunities.",
+                            StartDate = new DateTime(2026, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Youth Career Guidance"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            CauseId = 102,
+                            Description = "Offering community-based educational workshops to improve learning access and awareness.",
+                            EndDate = new DateTime(2026, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Location = "Multan, Punjab",
+                            NgoId = 104,
+                            ShortDescription = "Organising educational workshops for local communities.",
+                            StartDate = new DateTime(2026, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Community Education Workshops"
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.ProgrammeParticipant", b =>
