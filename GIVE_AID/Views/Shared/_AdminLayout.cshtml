@@ -72,12 +72,13 @@
                     <span>Donation Causes</span>
                 </a>
 
-                <a class="admin-link" href="#">
+                <a class="admin-link @(action == "Donations" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Donations">
                     <i class="bi bi-wallet-fill"></i>
                     <span>Donations Management</span>
                 </a>
 
-                <a class="admin-link @(action != null && action.Contains("Programme") ? "active" : "")"
+                <a class="admin-link @(action == "Programmes" || action == "CreateProgramme" ? "active" : "")"
                    asp-controller="Admin" asp-action="Programmes">
                     <i class="bi bi-calendar-event-fill"></i>
                     <span>Programmes Management</span>
@@ -88,7 +89,6 @@
                     <i class="bi bi-people"></i>
                     <span>Programme Participation</span>
                 </a>
-
                 <a class="admin-link" href="#">
                     <i class="bi bi-handshake-fill"></i>
                     <span>Partners Management</span>

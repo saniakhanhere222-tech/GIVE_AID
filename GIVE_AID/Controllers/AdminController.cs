@@ -454,6 +454,7 @@ namespace GIVE_AID.Controllers
         }
 
         // ========== PROGRAMME PARTICIPATION ==========
+        //this section handles the participation of users in programmes, including listing participants
         [HttpGet]
         public async Task<IActionResult> ProgrammeParticipation()
         {
@@ -466,6 +467,7 @@ namespace GIVE_AID.Controllers
             return View(list);
         }
 
+        //this section handles creation of new paricipants
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateParticipant(AddParticipantViewModel vm)
         {
@@ -525,6 +527,65 @@ namespace GIVE_AID.Controllers
             return RedirectToAction(nameof(ProgrammeParticipation));
         }
 
+        // ==================== DONATIONS ====================
+
+        // FEATURE: Donation list
+        [HttpGet]
+        public async Task<IActionResult> Donations()
+        {
+            // Dropdown data for the Add Donation popup
+            ViewBag.Users = await dbContext.Users
+                .Where(u => u.Role == Roles.User)
+                .OrderBy(u => u.FullName)
+                .ToListAsync();
+            ViewBag.Causes = await dbContext.Causes.OrderBy(c => c.Name).ToListAsync();
+
+            // Table data, newest first
+            var donations = await dbContext.Donations
+                .Include(d => d.User)
+                .Include(d => d.Cause)
+                .OrderByDescending(d => d.Id)
+                .ToListAsync();
+
+            return View(donations);
+        }
+
+        // FEATURE: Manual donation (money already received)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddDonation(DonationViewModel vm)
+        {
+            if (!await dbContext.Users.AnyAsync(u => u.Id == vm.UserId && u.Role == Roles.User))
+                ModelState.AddModelError("", "Please select a valid donor.");
+
+            if (!await dbContext.Causes.AnyAsync(c => c.Id == vm.CauseId))
+                ModelState.AddModelError("", "Please select a valid cause.");
+
+            // Reject values that are not part of the enum
+            if (!Enum.IsDefined(vm.PaymentMethod))
+                ModelState.AddModelError("", "Please select a valid payment method.");
+
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = string.Join(" ",
+                    ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                return RedirectToAction(nameof(Donations));
+            }
+
+            dbContext.Donations.Add(new Donation
+            {
+                UserId = vm.UserId,
+                CauseId = vm.CauseId,
+                Amount = vm.Amount,
+                PaymentMethod = vm.PaymentMethod,
+                PaymentStatus = PaymentStatus.Success,   // money is already received
+                TransactionReference = "MAN-" + Guid.NewGuid().ToString("N")[..20]
+            });
+            await dbContext.SaveChangesAsync();
+
+            TempData["Success"] = "Donation added successfully.";
+            return RedirectToAction(nameof(Donations));
+        }
 
 
     }

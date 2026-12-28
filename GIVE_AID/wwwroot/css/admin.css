@@ -784,3 +784,11 @@ textarea.pg-input {
     background-color: #1b7e3c;
     border-color: #1b7e3c;
 }
+
+
+/* Four stat cards in one row admin donation page cards */
+.pg-stats.four { grid-template-columns: repeat(4, 1fr); }
+.pg-stats.four .pg-stat { gap: 12px; padding: 18px 14px; }
+
+@media (max-width: 1200px) { .pg-stats.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .pg-stats.four { grid-template-columns: 1fr; } }

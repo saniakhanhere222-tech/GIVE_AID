@@ -1,0 +1,90 @@
+﻿@using GIVE_AID.Models.Entities
+@model List<Donation>
+@{
+    ViewData["Title"] = "Donations Management";
+    var number = 1;
+
+    // Only completed donations count towards totals
+    var done = Model.Where(d => d.PaymentStatus == PaymentStatus.Success).ToList();
+    var now = DateTime.Now;
+    var monthStart = new DateTime(now.Year, now.Month, 1).ToUniversalTime();
+}
+
+<div class="pg">
+
+    @* ---------- Banner ---------- *@
+    <section class="pg-banner">
+        <img src="~/images/admin_dashboard/banner_icon.png" alt="" class="pg-banner-icon" />
+        <div class="pg-banner-text">
+            <h1>Donations Management</h1>
+            <p>View and manage all donations received on GIVE-AID.</p>
+        </div>
+    </section>
+
+    @* ---------- Messages ---------- *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @* ---------- Summary cards ---------- *@
+    <div class="pg-stats four">
+        <div class="pg-stat green"><i class="bi bi-cash-stack"></i><div><h2>PKR @done.Sum(d => d.Amount).ToString("N0")</h2><p>Total Donations</p></div></div>
+        <div class="pg-stat blue"><i class="bi bi-heart-fill"></i><div><h2>@done.Select(d => d.UserId).Distinct().Count()</h2><p>Total Donors</p></div></div>
+        <div class="pg-stat green"><i class="bi bi-calendar-check"></i><div><h2>PKR @done.Where(d => d.CreatedAt >= monthStart).Sum(d => d.Amount).ToString("N0")</h2><p>This Month</p></div></div>
+        <div class="pg-stat yellow"><i class="bi bi-hourglass-split"></i><div><h2>@Model.Count(d => d.PaymentStatus == PaymentStatus.Pending)</h2><p>Pending Donations</p></div></div>
+    </div>
+
+    @* ---------- Search, filter and Add button ---------- *@
+    <div class="pg-filters">
+        <input type="search" class="js-search" placeholder="Search donor, email or cause..." />
+        <select class="js-status">
+            <option value="">All Status</option>
+            <option value="Success">Completed</option>
+            <option value="Pending">Pending</option>
+            <option value="Failed">Failed</option>
+        </select>
+        <button type="button" class="pg-btn" data-bs-toggle="modal" data-bs-target="#addDonationModal">
+            <i class="bi bi-plus-lg"></i> Add Donation
+        </button>
+    </div>
+
+    @* ---------- Table ---------- *@
+    <section class="pg-card">
+        <div class="pg-card-header"><i class="bi bi-wallet-fill"></i> All Donations</div>
+        <div class="table-responsive">
+            <table class="pg-table">
+                <thead>
+                    <tr><th>#</th><th>Donor</th><th>Email</th><th>Cause</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr class="js-row" data-text="@($"{d.User?.FullName} {d.User?.Email} {d.Cause?.Name}".ToLower())" data-status="@d.PaymentStatus">
+                            <td>@(number++)</td>
+                            <td><strong>@d.User?.FullName</strong></td>
+                            <td>@d.User?.Email</td>
+                            <td>@d.Cause?.Name</td>
+                            <td>PKR @d.Amount.ToString("N0")</td>
+                            <td>@d.PaymentMethod</td>
+                            <td>@d.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <span class="pg-status @(d.PaymentStatus == PaymentStatus.Success ? "active" : "inactive")">
+                                    @(d.PaymentStatus == PaymentStatus.Success ? "Completed" : d.PaymentStatus.ToString())
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="pg-count js-count">Showing @Model.Count of @Model.Count records</p>
+</div>
+
+<partial name="_AddDonationModal" />

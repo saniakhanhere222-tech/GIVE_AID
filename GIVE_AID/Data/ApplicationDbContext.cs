@@ -194,6 +194,15 @@ public class ApplicationDbContext : DbContext
             new ProgrammeParticipant { Id = 106, ProgrammeId = 107, UserId = 106, Status = ParticipationStatus.Rejected, Message = "I need career guidance.", AdminRemark = "Seats are full.", CreatedAt = seedDate }
         );
 
+        // Dummy donations (fixed dates, required by HasData)
+        b.Entity<Donation>().HasData(
+            new Donation { Id = 101, UserId = 101, CauseId = 101, Amount = 10000m, PaymentMethod = PaymentMethod.Card, PaymentStatus = PaymentStatus.Success, TransactionReference = "SEED-000101", CreatedAt = new DateTime(2026, 12, 5, 10, 30, 0) },
+            new Donation { Id = 102, UserId = 102, CauseId = 102, Amount = 5000m, PaymentMethod = PaymentMethod.JazzCash, PaymentStatus = PaymentStatus.Success, TransactionReference = "SEED-000102", CreatedAt = new DateTime(2026, 12, 12, 11, 0, 0) },
+            new Donation { Id = 103, UserId = 103, CauseId = 103, Amount = 8000m, PaymentMethod = PaymentMethod.EasyPaisa, PaymentStatus = PaymentStatus.Success, TransactionReference = "SEED-000103", CreatedAt = new DateTime(2026, 11, 20, 9, 15, 0) },
+            new Donation { Id = 104, UserId = 104, CauseId = 104, Amount = 12000m, PaymentMethod = PaymentMethod.Card, PaymentStatus = PaymentStatus.Pending, TransactionReference = "SEED-000104", CreatedAt = new DateTime(2026, 12, 18, 14, 45, 0) },
+            new Donation { Id = 105, UserId = 105, CauseId = 106, Amount = 7500m, PaymentMethod = PaymentMethod.JazzCash, PaymentStatus = PaymentStatus.Success, TransactionReference = "SEED-000105", CreatedAt = new DateTime(2026, 10, 8, 16, 20, 0) },
+            new Donation { Id = 106, UserId = 106, CauseId = 105, Amount = 15000m, PaymentMethod = PaymentMethod.EasyPaisa, PaymentStatus = PaymentStatus.Failed, TransactionReference = "SEED-000106", CreatedAt = new DateTime(2026, 12, 20, 12, 0, 0) }
+        );
 
     } // OnModelCreating yahan khatam
 }     // class yahan khatam

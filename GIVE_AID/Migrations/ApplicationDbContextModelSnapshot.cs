@@ -283,6 +283,74 @@ namespace GIVE_AID.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Donations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            Amount = 10000m,
+                            CauseId = 101,
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 0,
+                            PaymentStatus = 1,
+                            TransactionReference = "SEED-000101",
+                            UserId = 101
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Amount = 5000m,
+                            CauseId = 102,
+                            CreatedAt = new DateTime(2026, 12, 12, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 1,
+                            PaymentStatus = 1,
+                            TransactionReference = "SEED-000102",
+                            UserId = 102
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Amount = 8000m,
+                            CauseId = 103,
+                            CreatedAt = new DateTime(2026, 11, 20, 9, 15, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 2,
+                            PaymentStatus = 1,
+                            TransactionReference = "SEED-000103",
+                            UserId = 103
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Amount = 12000m,
+                            CauseId = 104,
+                            CreatedAt = new DateTime(2026, 12, 18, 14, 45, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 0,
+                            PaymentStatus = 0,
+                            TransactionReference = "SEED-000104",
+                            UserId = 104
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Amount = 7500m,
+                            CauseId = 106,
+                            CreatedAt = new DateTime(2026, 10, 8, 16, 20, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 1,
+                            PaymentStatus = 1,
+                            TransactionReference = "SEED-000105",
+                            UserId = 105
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Amount = 15000m,
+                            CauseId = 105,
+                            CreatedAt = new DateTime(2026, 12, 20, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            PaymentMethod = 2,
+                            PaymentStatus = 2,
+                            TransactionReference = "SEED-000106",
+                            UserId = 106
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.Event", b =>
