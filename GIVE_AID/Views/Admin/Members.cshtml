@@ -1,0 +1,179 @@
+﻿
+@using GIVE_AID.Models.Entities
+@model GIVE_AID.Models.MemberManagementViewModel
+
+@{
+    ViewData["Title"] = "Members Management";
+    var number = 1;
+}
+
+<div class="pg">
+
+    @* ---------- Banner ---------- *@
+    <section class="pg-banner">
+        <img src="~/images/admin_dashboard/banner_icon.png" alt="" class="pg-banner-icon" />
+        <div class="pg-banner-text">
+            <h1>Members Management</h1>
+            <p>View and manage all registered members on GIVE-AID.</p>
+        </div>
+    </section>
+
+    @* ---------- Messages ---------- *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @* ---------- Summary Cards ---------- *@
+    <div class="pg-stats three">
+
+        <div class="pg-stat green">
+            <i class="bi bi-people-fill"></i>
+            <div>
+                <h2>@Model.TotalMembers</h2>
+                <p>Total Members</p>
+            </div>
+        </div>
+
+        <div class="pg-stat blue">
+            <i class="bi bi-person-check-fill"></i>
+            <div>
+                <h2>@Model.ActiveMembers</h2>
+                <p>Active Members</p>
+            </div>
+        </div>
+
+        <div class="pg-stat yellow">
+            <i class="bi bi-person-x-fill"></i>
+            <div>
+                <h2>@Model.InactiveMembers</h2>
+                <p>Inactive Members</p>
+            </div>
+        </div>
+
+    </div>
+
+    @* ---------- Search, Filter and Invitation ---------- *@
+    <div class="pg-filters">
+
+        <input type="search"
+               class="js-search"
+               placeholder="Search name, email or phone..." />
+
+        <select class="js-status">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+
+        <button type="button" class="pg-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#invitationModal">
+            <i class="bi bi-envelope"></i> Send Invitation
+        </button>
+
+    </div>
+
+    @* ---------- Members Table ---------- *@
+    <section class="pg-card">
+
+        <div class="pg-card-header">
+            <i class="bi bi-people-fill"></i> All Members
+        </div>
+
+        <div class="table-responsive">
+            <table class="pg-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Member</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Join Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var m in Model.Members)
+                    {
+                        <tr class="js-row"
+                            data-text="@($"{m.FullName} {m.Email} {m.PhoneNumber}".ToLower())"
+                            data-status="@(m.IsActive ? "Active" : "Inactive")">
+
+                            <td>@(number++)</td>
+
+                            <td><strong>@m.FullName</strong></td>
+
+                            <td>@m.Email</td>
+
+                            <td>@(m.PhoneNumber ?? "N/A")</td>
+
+                            <td>@m.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</td>
+
+                            <td>
+                                <span class="pg-status @(m.IsActive ? "active" : "inactive")">
+                                    @(m.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+
+                                    @* View Details - Bootstrap modal with a profile-card design *@
+
+                                    <button type="button" class="pg-btn small"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#memberDetails_@m.Id">
+                                        <i class="bi bi-eye"></i> View Details
+                                    </button>
+
+
+                                    @* Active / Inactive Toggle *@
+                                    <form asp-controller="Admin"
+                                          asp-action="ToggleMemberStatus"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@m.Id" />
+
+                                        <div class="form-check form-switch m-0">
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   role="switch"
+                                                   checked="@m.IsActive"
+                                                   onchange="this.form.submit()"
+                                                   title="@(m.IsActive ? "Deactivate Member" : "Activate Member")" />
+                                        </div>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <p class="pg-count js-count">
+        Showing @Model.Members.Count of @Model.Members.Count records
+    </p>
+
+</div>
+@section Scripts {
+    @foreach (var m in Model.Members)
+    {
+        <partial name="_MemberDetailsModal" model="m" />
+    }
+    <partial name="_InvitationModal" />
+}

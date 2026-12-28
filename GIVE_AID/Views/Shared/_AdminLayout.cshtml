@@ -89,24 +89,11 @@
                     <i class="bi bi-people"></i>
                     <span>Programme Participation</span>
                 </a>
-                <a class="admin-link" href="#">
-                    <i class="bi bi-handshake-fill"></i>
-                    <span>Partners Management</span>
-                </a>
 
-                <a class="admin-link" href="#">
-                    <i class="bi bi-person-fill"></i>
+                <a class="admin-link @(action == "Members" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Members">
+                    <i class="bi bi-person-lines-fill"></i>
                     <span>Members Management</span>
-                </a>
-
-                <a class="admin-link" href="#">
-                    <i class="bi bi-info-circle-fill"></i>
-                    <span>About Us Management</span>
-                </a>
-
-                <a class="admin-link" href="#">
-                    <i class="bi bi-images"></i>
-                    <span>Gallery Management</span>
                 </a>
 
                 <a class="admin-link" href="#">
@@ -114,10 +101,35 @@
                     <span>Queries Management</span>
                 </a>
 
-                <a class="admin-link" href="#">
+
+
+                @*FEATURE// FOR FUTURE DEVELOPMENT ADDING PARTNERS DYNAMICALLY *@
+                @* <a class="admin-link" href="#">
+                    <i class="bi bi-handshake-fill"></i>
+                    <span>Partners Management</span>
+                </a> *@
+
+               
+
+                @*FEATURE// FOR FUTURE DEVELOPMENT ADDING CONTENT DYNAMICALLY *@
+                @* <a class="admin-link" href="#">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>About Us Management</span>
+                </a> *@
+
+                @*FEATURE// FOR FUTURE DEVELOPMENT ADDING PARTNERS DYNAMICALLY *@
+                @* <a class="admin-link" href="#">
+                    <i class="bi bi-images"></i>
+                    <span>Gallery Management</span>
+                </a> *@
+
+              
+
+                @*FEATURE// FOR FUTURE DEVELOPMENT ADDING PARTNERS DYNAMICALLY *@
+                @* <a class="admin-link" href="#">
                     <i class="bi bi-telephone-fill"></i>
                     <span>Contact Information</span>
-                </a>
+                </a> *@
 
             </nav>
 

@@ -14,7 +14,7 @@
 .admin-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 244px;
+    width: 275px;
     display: flex;
     flex-direction: column;
     padding: 14px 10px 10px;
@@ -170,11 +170,12 @@
 /* =========================================
    MAIN AREA
 ========================================= */
+
 .admin-main {
-    width: calc(100% - 244px);
+    width: calc(100% - 275px);
     min-width: 0;
     min-height: 100vh;
-    margin-left: 244px;
+    margin-left: 275px;
     display: flex;
     flex-direction: column;
 }
@@ -792,3 +793,363 @@ textarea.pg-input {
 
 @media (max-width: 1200px) { .pg-stats.four { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px) { .pg-stats.four { grid-template-columns: 1fr; } }
+
+/*=========Member Management Togle ========*/
+
+
+.pg .form-check-input {
+    width: 2.6rem;
+    height: 1.35rem;
+    cursor: pointer;
+    background-color: #D1D5DB;
+    border: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+    .pg .form-check-input:checked {
+        background-color: var(--accent-green);
+        border-color: var(--accent-green);
+    }
+
+    .pg .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(7, 131, 63, 0.15);
+    }
+
+
+
+/* =========================================
+   MEMBER PROFILE DETAILS MODAL
+========================================= */
+
+.member-details-modal .modal-dialog {
+    max-width: 900px;
+}
+
+.member-modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--hover-shadow);
+}
+
+/* ---------- Header ---------- */
+
+.member-modal-header {
+    background: var(--sidebar-top);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--white);
+}
+
+
+
+.member-modal-header h5 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color:var(--white);
+}
+
+.member-close-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.10);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+    .member-close-btn:hover {
+        background: rgba(255,255,255,.22);
+    }
+
+/* ---------- Modal Body ---------- */
+
+.member-modal-body {
+    padding: 28px;
+    background: var(--white);
+}
+
+/* ---------- Left Profile Card ---------- */
+
+.member-profile-card {
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px 17px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+}
+
+.member-profile-photo {
+    width: 142px;
+    height: 142px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--light-green);
+    border: 5px solid var(--soft-green-bg);
+    box-shadow: 0 5px 16px rgba(2, 72, 30, .12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .member-profile-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .member-profile-photo i {
+        font-size: 75px;
+        color: var(--primary-green);
+    }
+
+.member-profile-card h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--heading-color);
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.member-profile-email {
+    font-size: 12px;
+    color: var(--muted-color);
+    overflow-wrap: anywhere;
+    margin-bottom: 14px;
+}
+
+.member-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--light-green);
+    color: var(--primary-green);
+    padding: 7px 15px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.member-profile-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 22px 0;
+}
+
+.member-joined {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.member-joined-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--soft-green-bg);
+    color: var(--primary-green);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.member-joined small {
+    display: block;
+    color: var(--muted-color);
+    font-size: 10px;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+}
+
+.member-joined strong {
+    display: block;
+    color: var(--heading-color);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.member-profile-message {
+    margin-top: 25px;
+    padding: 12px 8px;
+    background: var(--soft-green-bg);
+    border-radius: 10px;
+    color: var(--primary-green);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+    .member-profile-message i {
+        margin-right: 5px;
+        color: var(--accent-green);
+    }
+
+/* ---------- Right Information Sections ---------- */
+
+.member-details-right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.member-info-section {
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--white);
+}
+
+.member-info-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 17px;
+    background: var(--soft-green-bg);
+    color: var(--heading-color);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+    .member-info-title i {
+        color: var(--accent-green);
+        font-size: 17px;
+    }
+
+.member-info-grid {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+}
+
+.member-info-item {
+    min-width: 0;
+}
+
+    .member-info-item.full {
+        grid-column: 1 / -1;
+    }
+
+    .member-info-item small {
+        display: block;
+        font-size: 11px;
+        color: var(--muted-color);
+        margin-bottom: 6px;
+    }
+
+    .member-info-item strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-color);
+        overflow-wrap: anywhere;
+    }
+
+/* ---------- Account Status ---------- */
+
+.member-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: var(--radius-pill);
+}
+
+    .member-account-status.active {
+        background: var(--light-green);
+        color: var(--primary-green);
+    }
+
+    .member-account-status.inactive {
+        background: #F1F2F1;
+        color: var(--muted-color);
+    }
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ---------- Footer ---------- */
+
+.member-modal-footer {
+    padding: 15px 28px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    background: var(--white);
+}
+
+    .member-modal-footer button {
+        background: #F1F3F1;
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 9px 23px;
+        font-size: 13px;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+        .member-modal-footer button:hover {
+            background: #E7ECE6;
+        }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 767px) {
+    .member-modal-body {
+        padding: 17px;
+    }
+
+    .member-profile-card {
+        padding: 22px;
+    }
+
+    .member-info-grid {
+        gap: 16px 10px;
+        padding: 15px;
+    }
+
+    .member-modal-header {
+        padding: 18px;
+    }
+
+    .member-modal-footer {
+        padding: 13px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .member-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-info-item.full {
+        grid-column: auto;
+    }
+}
+
+

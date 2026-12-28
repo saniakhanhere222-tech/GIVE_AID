@@ -1,0 +1,205 @@
+﻿@model GIVE_AID.Models.Entities.AppUser
+
+<div class="modal fade member-details-modal"
+     id="memberDetails_@Model.Id"
+     tabindex="-1"
+     aria-labelledby="memberDetailsLabel_@Model.Id"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content member-modal-content">
+
+            @* ---------- HEADER ---------- *@
+            <div class="member-modal-header">
+                <div>
+                   
+                    <h5 id="memberDetailsLabel_@Model.Id">
+                        <i class="bi bi-person-vcard"></i>
+                        Member Profile
+                    </h5>
+                </div>
+
+                <button type="button" class="member-close-btn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            @* ---------- MODAL BODY ---------- *@
+            <div class="modal-body member-modal-body">
+
+                <div class="row g-4">
+
+                    @* ---------- LEFT PROFILE CARD ---------- *@
+                    <div class="col-md-4">
+
+                        <div class="member-profile-card">
+
+                            <div class="member-profile-photo">
+
+                                @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                                {
+                                    <img src="@Url.Content(Model.ProfileImagePath)"
+                                         alt="@Model.FullName" />
+                                }
+                                else
+                                {
+                                    <i class="bi bi-person-fill"></i>
+                                }
+
+                            </div>
+
+                            <h4>@Model.FullName</h4>
+
+                            <p class="member-profile-email">
+                                @Model.Email
+                            </p>
+
+                            <span class="member-role-badge">
+                                <i class="bi bi-person-check-fill"></i>
+                                Member
+                            </span>
+
+                            <div class="member-profile-divider"></div>
+
+                            <div class="member-joined">
+                                <div class="member-joined-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+
+                                <div>
+                                    <small>MEMBER SINCE</small>
+                                    <strong>
+                                        @Model.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="member-profile-message">
+                                <i class="bi bi-heart-fill"></i>
+                                Making a difference together.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    @* ---------- RIGHT INFORMATION ---------- *@
+                    <div class="col-md-8">
+
+                        <div class="member-details-right">
+
+                            @* Personal Information *@
+                            <section class="member-info-section">
+
+                                <div class="member-info-title">
+                                    <i class="bi bi-person-lines-fill"></i>
+                                    Personal Information
+                                </div>
+
+                                <div class="member-info-grid">
+
+                                    <div class="member-info-item">
+                                        <small>Full Name</small>
+                                        <strong>@Model.FullName</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Email Address</small>
+                                        <strong>@Model.Email</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Phone Number</small>
+                                        <strong>@(Model.PhoneNumber ?? "Not provided")</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Gender</small>
+                                        <strong>@(Model.Gender ?? "Not provided")</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Date of Birth</small>
+                                        <strong>
+                                            @(Model.DateOfBirth?.ToString("MMM dd, yyyy") ?? "Not provided")
+                                        </strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>City</small>
+                                        <strong>@(Model.City ?? "Not provided")</strong>
+                                    </div>
+
+                                    <div class="member-info-item full">
+                                        <small>Address</small>
+                                        <strong>@(Model.Address ?? "Not provided")</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Occupation</small>
+                                        <strong>@(Model.Occupation ?? "Not provided")</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Organization</small>
+                                        <strong>@(Model.Organization ?? "Not provided")</strong>
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            @* Account Information *@
+                            <section class="member-info-section account-section">
+
+                                <div class="member-info-title">
+                                    <i class="bi bi-shield-check"></i>
+                                    Account Information
+                                </div>
+
+                                <div class="member-info-grid">
+
+                                    <div class="member-info-item">
+                                        <small>Account Status</small>
+
+                                        <span class="member-account-status @(Model.IsActive ? "active" : "inactive")">
+                                            <span class="status-dot"></span>
+                                            @(Model.IsActive ? "Active" : "Inactive")
+                                        </span>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Member Type</small>
+                                        <strong>Registered Member</strong>
+                                    </div>
+
+                                    <div class="member-info-item">
+                                        <small>Joined Date</small>
+                                        <strong>
+                                            @Model.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* ---------- FOOTER ---------- *@
+            <div class="member-modal-footer">
+                <button type="button" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

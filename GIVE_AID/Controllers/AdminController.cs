@@ -588,5 +588,58 @@ namespace GIVE_AID.Controllers
         }
 
 
+        // ==================== MEMBERS MANAGEMENT ====================
+        // FEATURE: List all members (normal users, not admins) 
+        [HttpGet]
+        public async Task<IActionResult> Members()
+        {
+            // Sirf normal User accounts fetch karein, Admin accounts nahi
+            var members = await dbContext.Users
+                .Where(u => u.Role == Roles.User)
+                .OrderByDescending(u => u.CreatedAt)
+                .ToListAsync();
+
+            // Summary cards ke counts
+            var viewModel = new MemberManagementViewModel
+            {
+                Members = members,
+                TotalMembers = members.Count,
+                ActiveMembers = members.Count(u => u.IsActive),
+                InactiveMembers = members.Count(u => !u.IsActive)
+            };
+
+            return View(viewModel);
+        }
+
+        // Change Member Account Status --sleek toggle at admin's members management page
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleMemberStatus(int id)
+        {
+            var member = await dbContext.Users
+                .FirstOrDefaultAsync(u => u.Id == id && u.Role == Roles.User);
+
+            if (member == null)
+            {
+                TempData["Error"] = "Member not found.";
+                return RedirectToAction(nameof(Members));
+            }
+
+            // Active ko Inactive aur Inactive ko Active karega
+            member.IsActive = !member.IsActive;
+
+            await dbContext.SaveChangesAsync();
+
+            TempData["Success"] = member.IsActive
+                ? "Member account activated successfully."
+                : "Member account deactivated successfully.";
+
+            return RedirectToAction(nameof(Members));
+        }
+
+
+
+
+
     }
 }
