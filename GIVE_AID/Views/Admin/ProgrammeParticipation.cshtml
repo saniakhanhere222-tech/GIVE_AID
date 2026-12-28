@@ -1,0 +1,194 @@
+﻿@model List<GIVE_AID.Models.Entities.ProgrammeParticipant>
+
+    @{
+    ViewData["Title"] = "Programme Participation";
+    var number = 1;
+
+    var approved = Model.Count(x =>
+    x.Status == GIVE_AID.Models.Entities.ParticipationStatus.Approved);
+
+    var pending = Model.Count(x =>
+    x.Status == GIVE_AID.Models.Entities.ParticipationStatus.Pending);
+    }
+
+    <div class="pg">
+
+        <div class="pg-crumb">
+            <a asp-action="Index"><i class="bi bi-house-door-fill"></i></a>
+            <i class="bi bi-chevron-right"></i>
+            <span>Admin Panel</span>
+            <i class="bi bi-chevron-right"></i>
+            <strong>Programme Participation</strong>
+        </div>
+
+        <section class="pg-banner">
+            <img src="~/images/admin_dashboard/banner_icon.png"
+                 alt=""
+                 class="pg-banner-icon" />
+
+            <div class="pg-banner-text">
+                <h1>Programme Participation</h1>
+                <p>View and manage all participants in GIVE-AID programmes.</p>
+            </div>
+        </section>
+
+        @if (TempData["Success"] != null)
+        {
+        <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <div class="pg-stats">
+
+            <div class="pg-stat green">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <h2>@Model.Count</h2>
+                    <p>Total Participants</p>
+                </div>
+            </div>
+
+            <div class="pg-stat blue">
+                <i class="bi bi-check-circle-fill"></i>
+                <div>
+                    <h2>@approved</h2>
+                    <p>Approved</p>
+                </div>
+            </div>
+
+            <div class="pg-stat yellow">
+                <i class="bi bi-hourglass-split"></i>
+                <div>
+                    <h2>@pending</h2>
+                    <p>Pending</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="pg-filters">
+
+            <input type="search"
+                   class="js-search"
+                   placeholder="Search by name, email or programme..." />
+
+            <select class="js-status">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <button type="button"
+                    class="pg-btn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addParticipantModal">
+                <i class="bi bi-plus-lg"></i> Add Participant
+            </button>
+
+        </div>
+
+        <section class="pg-card">
+
+            <div class="pg-card-header">
+                <i class="bi bi-people-fill"></i> All Participants
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="pg-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Programme</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var p in Model)
+                        {
+                        <tr class="js-row"
+                            data-text="@($" {p.User?.FullName} {p.User?.Email} {p.Programme?.Title}".ToLower())"
+                            data-status="@p.Status">
+
+                            <td>@(number++)</td>
+
+                            <td>
+                                <strong>@p.User?.FullName</strong>
+                            </td>
+
+                            <td>@p.User?.Email</td>
+
+                            <td>@(p.ContactNumber ?? p.User?.PhoneNumber)</td>
+
+                            <td>@p.Programme?.Title</td>
+
+                            <td>@p.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</td>
+
+                            <td>
+                                <span class="pg-status @(p.Status == GIVE_AID.Models.Entities.ParticipationStatus.Approved ? " active" : "inactive" )">
+                                    @p.Status
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <button type="button"
+                                            class="pg-btn small"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editP-@p.Id">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </button>
+
+                                    <form asp-action="DeleteParticipant"
+                                          asp-route-id="@p.Id"
+                                          method="post"
+                                          class="m-0"
+                                          onsubmit="return confirm('Delete karna hai?');">
+
+                                        <button type="submit" class="pg-btn small danger">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <p class="pg-count js-count">
+            Showing @Model.Count of @Model.Count records
+        </p>
+
+    </div>
+
+    <partial name="_AddParticipantModal"
+             model="@(new GIVE_AID.Models.AddParticipantViewModel())" />
+
+    @foreach (var p in Model)
+    {
+    <partial name="_EditParticipantModal" model="p" />
+    }

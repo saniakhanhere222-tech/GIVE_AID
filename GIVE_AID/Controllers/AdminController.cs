@@ -61,7 +61,7 @@ namespace GIVE_AID.Controllers
 
             dbContext.Ngos.Add(ngo);
             await dbContext.SaveChangesAsync();
-            TempData["Success"] = "NGO add ho gayi.";
+            TempData["Success"] = "NGO has been added";
             return RedirectToAction(nameof(Ngos));
         }
 
@@ -121,7 +121,7 @@ namespace GIVE_AID.Controllers
 
             dbContext.Ngos.Remove(ngo);
             await dbContext.SaveChangesAsync();
-            TempData["Success"] = "NGO delete ho gayi.";
+            TempData["Success"] = "NGO has been deleted.";
             return RedirectToAction(nameof(Ngos));
         }
 
@@ -368,7 +368,7 @@ namespace GIVE_AID.Controllers
 
         // ========== EDIT PROGRAMME ==========
 
-      
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditProgramme(AddProgrammeViewModel viewModel, IFormFile? image) // NEW
@@ -451,6 +451,78 @@ namespace GIVE_AID.Controllers
             await image.CopyToAsync(stream);
 
             return "/images/programmes/" + fileName;
+        }
+
+        // ========== PROGRAMME PARTICIPATION ==========
+        [HttpGet]
+        public async Task<IActionResult> ProgrammeParticipation()
+        {
+            ViewBag.Programmes = await dbContext.Programmes.OrderBy(p => p.Title).ToListAsync();
+            ViewBag.Users = await dbContext.Users.Where(u => u.Role == Roles.User).OrderBy(u => u.FullName).ToListAsync();
+
+            var list = await dbContext.ProgrammeParticipants
+                .Include(x => x.User).Include(x => x.Programme)
+                .OrderByDescending(x => x.Id).ToListAsync();
+            return View(list);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateParticipant(AddParticipantViewModel vm)
+        {
+            if (!await dbContext.Programmes.AnyAsync(p => p.Id == vm.ProgrammeId) ||
+                !await dbContext.Users.AnyAsync(u => u.Id == vm.UserId))
+                ModelState.AddModelError("", "Please, choose correct programme and user");
+
+            if (await dbContext.ProgrammeParticipants.AnyAsync(x => x.ProgrammeId == vm.ProgrammeId && x.UserId == vm.UserId))
+                ModelState.AddModelError("", "This user has already joined this programme");
+
+            if (!ModelState.IsValid) return ParticipantError();
+
+            dbContext.ProgrammeParticipants.Add(new ProgrammeParticipant
+            {
+                ProgrammeId = vm.ProgrammeId,
+                UserId = vm.UserId,
+                ContactNumber = vm.ContactNumber,
+                Message = vm.Message,
+                Status = vm.Status,
+                AdminRemark = vm.AdminRemark
+            });
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Participant has been added";
+            return RedirectToAction(nameof(ProgrammeParticipation));
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditParticipant(EditParticipantViewModel vm)
+        {
+            var item = await dbContext.ProgrammeParticipants.FindAsync(vm.Id);
+            if (item == null) return NotFound();
+            if (!ModelState.IsValid) return ParticipantError();
+
+            item.ContactNumber = vm.ContactNumber;
+            item.Message = vm.Message;
+            item.Status = vm.Status;
+            item.AdminRemark = vm.AdminRemark;
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Participant has been updated";
+            return RedirectToAction(nameof(ProgrammeParticipation));
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteParticipant(int id)
+        {
+            var item = await dbContext.ProgrammeParticipants.FindAsync(id);
+            if (item == null) return NotFound();
+            dbContext.ProgrammeParticipants.Remove(item);
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Participant has been deleted";
+            return RedirectToAction(nameof(ProgrammeParticipation));
+        }
+
+        private IActionResult ParticipantError()
+        {
+            TempData["Error"] = string.Join(" ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(ProgrammeParticipation));
         }
 
 

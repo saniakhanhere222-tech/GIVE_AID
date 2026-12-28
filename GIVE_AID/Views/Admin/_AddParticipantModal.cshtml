@@ -1,0 +1,40 @@
+﻿@model GIVE_AID.Models.AddParticipantViewModel
+<div class="modal fade" id="addParticipantModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form asp-controller="Admin" asp-action="CreateParticipant" method="post" class="modal-content">
+            <div class="modal-header pg-card-header"><h5 class="modal-title text-white">Add Participant</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            <div class="modal-body d-grid gap-3">
+                <label>
+                    Programme
+                    <select name="ProgrammeId" class="pg-input" required>
+                        <option value="">Select</option>
+                        @foreach (var x in ViewBag.Programmes)
+                        {
+                            <option value="@x.Id">@x.Title</option>
+                        }
+                    </select>
+                </label>
+                <label>
+                    User
+                    <select name="UserId" class="pg-input" required>
+                        <option value="">Select</option>
+                        @foreach (var u in ViewBag.Users)
+                        {
+                            <option value="@u.Id">@u.FullName</option>
+                        }
+                    </select>
+                </label>
+                <label>Contact Number <input asp-for="ContactNumber" class="pg-input" /></label>
+                <label>Message <textarea asp-for="Message" class="pg-input" rows="2"></textarea></label>
+                <label>Status <select asp-for="Status" asp-items="Html.GetEnumSelectList<GIVE_AID.Models.Entities.ParticipationStatus>()" class="pg-input"></select></label>
+                <label>Admin Remark <textarea asp-for="AdminRemark" class="pg-input" rows="2"></textarea></label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="pg-btn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>

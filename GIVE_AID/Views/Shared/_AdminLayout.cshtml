@@ -83,7 +83,8 @@
                     <span>Programmes Management</span>
                 </a>
 
-                <a class="admin-link" href="#">
+                <a class="admin-link @(action == "ProgrammeParticipation" ? "active" : "")"
+                   asp-controller="Admin" asp-action="ProgrammeParticipation">
                     <i class="bi bi-people"></i>
                     <span>Programme Participation</span>
                 </a>

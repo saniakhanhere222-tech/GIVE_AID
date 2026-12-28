@@ -171,6 +171,29 @@ public class ApplicationDbContext : DbContext
             }
         );
 
+        // Seed dates fixed honi chahiye
+        var seedDate = new DateTime(2026, 1, 5);
+
+        // Test users (ye login nahi kar sakte)
+        b.Entity<AppUser>().HasData(
+            new AppUser { Id = 101, FullName = "Ayesha Khan", Email = "ayesha@seed.example.com", PasswordHash = "TEST-ONLY", PhoneNumber = "0300-0000011", City = "Karachi", CreatedAt = seedDate },
+            new AppUser { Id = 102, FullName = "Muhammad Ali", Email = "ali@seed.example.com", PasswordHash = "TEST-ONLY", PhoneNumber = "0300-0000012", City = "Lahore", CreatedAt = seedDate },
+            new AppUser { Id = 103, FullName = "Sara Ahmed", Email = "sara@seed.example.com", PasswordHash = "TEST-ONLY", PhoneNumber = "0300-0000013", City = "Islamabad", CreatedAt = seedDate },
+            new AppUser { Id = 104, FullName = "Fatima Noor", Email = "fatima@seed.example.com", PasswordHash = "TEST-ONLY", PhoneNumber = "0300-0000014", City = "Multan", CreatedAt = seedDate },
+            new AppUser { Id = 105, FullName = "Usman Tariq", Email = "usman@seed.example.com", PasswordHash = "TEST-ONLY", PhoneNumber = "0300-0000015", City = "Peshawar", CreatedAt = seedDate },
+            new AppUser { Id = 106, FullName = "Ahmed Raza", Email = "ahmed@seed.example.com", PasswordHash = "TEST-ONLY", PhoneNumber = "0300-0000016", City = "Karachi", CreatedAt = seedDate }
+        );
+
+        // Participants: har aik aap ke maujooda programme se linked
+        b.Entity<ProgrammeParticipant>().HasData(
+            new ProgrammeParticipant { Id = 101, ProgrammeId = 101, UserId = 101, Status = ParticipationStatus.Approved, Message = "I would like to volunteer as a teaching assistant.", CreatedAt = seedDate },
+            new ProgrammeParticipant { Id = 102, ProgrammeId = 102, UserId = 102, Status = ParticipationStatus.Approved, Message = "I can help students with computer basics.", CreatedAt = seedDate },
+            new ProgrammeParticipant { Id = 103, ProgrammeId = 103, UserId = 103, Status = ParticipationStatus.Pending, Message = "I want to support accessible learning.", CreatedAt = seedDate },
+            new ProgrammeParticipant { Id = 104, ProgrammeId = 104, UserId = 104, Status = ParticipationStatus.Approved, Message = "I want to join the skills training.", CreatedAt = seedDate },
+            new ProgrammeParticipant { Id = 105, ProgrammeId = 105, UserId = 105, Status = ParticipationStatus.Pending, Message = "I am interested in leadership activities.", CreatedAt = seedDate },
+            new ProgrammeParticipant { Id = 106, ProgrammeId = 107, UserId = 106, Status = ParticipationStatus.Rejected, Message = "I need career guidance.", AdminRemark = "Seats are full.", CreatedAt = seedDate }
+        );
+
 
     } // OnModelCreating yahan khatam
 }     // class yahan khatam

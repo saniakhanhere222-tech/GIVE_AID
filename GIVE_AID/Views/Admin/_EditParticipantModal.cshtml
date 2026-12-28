@@ -1,0 +1,97 @@
+﻿@model GIVE_AID.Models.Entities.ProgrammeParticipant
+
+<div class="modal fade" id="editP-@Model.Id"
+     tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <form asp-controller="Admin"
+              asp-action="EditParticipant"
+              method="post"
+              class="modal-content">
+
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="modal-header pg-card-header">
+                <h5 class="modal-title text-white">Edit Participant</h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body d-grid gap-3">
+
+                <div>
+                    <label class="form-label">Participant Name</label>
+                    <input type="text"
+                           class="pg-input"
+                           value="@Model.User?.FullName"
+                           readonly />
+                </div>
+
+                <div>
+                    <label class="form-label">Programme</label>
+                    <input type="text"
+                           class="pg-input"
+                           value="@Model.Programme?.Title"
+                           readonly />
+                </div>
+
+                <label>
+                    Contact Number
+                    <input type="text"
+                           name="ContactNumber"
+                           value="@Model.ContactNumber"
+                           class="pg-input"
+                           maxlength="20" />
+                </label>
+
+                <label>
+                    Message
+                    <textarea name="Message"
+                              class="pg-input"
+                              rows="3"
+                              maxlength="1000">@Model.Message</textarea>
+                </label>
+
+                <label>
+                    Status
+                    <select name="Status" class="pg-input">
+                        @foreach (var status in Enum.GetValues<GIVE_AID.Models.Entities.ParticipationStatus>())
+                        {
+                            <option value="@status"
+                                    selected="@(status == Model.Status)">
+                                @status
+                            </option>
+                        }
+                    </select>
+                </label>
+
+                <label>
+                    Admin Remark
+                    <textarea name="AdminRemark"
+                              class="pg-input"
+                              rows="2"
+                              maxlength="500">@Model.AdminRemark</textarea>
+                </label>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="pg-btn">
+                    <i class="bi bi-check-lg"></i> Update Participant
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

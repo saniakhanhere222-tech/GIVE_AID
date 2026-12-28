@@ -77,6 +77,80 @@ namespace GIVE_AID.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            City = "Karachi",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ayesha@seed.example.com",
+                            FullName = "Ayesha Khan",
+                            IsActive = true,
+                            PasswordHash = "TEST-ONLY",
+                            PhoneNumber = "0300-0000011",
+                            Role = "User"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            City = "Lahore",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ali@seed.example.com",
+                            FullName = "Muhammad Ali",
+                            IsActive = true,
+                            PasswordHash = "TEST-ONLY",
+                            PhoneNumber = "0300-0000012",
+                            Role = "User"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            City = "Islamabad",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "sara@seed.example.com",
+                            FullName = "Sara Ahmed",
+                            IsActive = true,
+                            PasswordHash = "TEST-ONLY",
+                            PhoneNumber = "0300-0000013",
+                            Role = "User"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            City = "Multan",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "fatima@seed.example.com",
+                            FullName = "Fatima Noor",
+                            IsActive = true,
+                            PasswordHash = "TEST-ONLY",
+                            PhoneNumber = "0300-0000014",
+                            Role = "User"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            City = "Peshawar",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "usman@seed.example.com",
+                            FullName = "Usman Tariq",
+                            IsActive = true,
+                            PasswordHash = "TEST-ONLY",
+                            PhoneNumber = "0300-0000015",
+                            Role = "User"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            City = "Karachi",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ahmed@seed.example.com",
+                            FullName = "Ahmed Raza",
+                            IsActive = true,
+                            PasswordHash = "TEST-ONLY",
+                            PhoneNumber = "0300-0000016",
+                            Role = "User"
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.Cause", b =>
@@ -647,6 +721,63 @@ namespace GIVE_AID.Migrations
                         .IsUnique();
 
                     b.ToTable("ProgrammeParticipants");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Message = "I would like to volunteer as a teaching assistant.",
+                            ProgrammeId = 101,
+                            Status = 1,
+                            UserId = 101
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Message = "I can help students with computer basics.",
+                            ProgrammeId = 102,
+                            Status = 1,
+                            UserId = 102
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Message = "I want to support accessible learning.",
+                            ProgrammeId = 103,
+                            Status = 0,
+                            UserId = 103
+                        },
+                        new
+                        {
+                            Id = 104,
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Message = "I want to join the skills training.",
+                            ProgrammeId = 104,
+                            Status = 1,
+                            UserId = 104
+                        },
+                        new
+                        {
+                            Id = 105,
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Message = "I am interested in leadership activities.",
+                            ProgrammeId = 105,
+                            Status = 0,
+                            UserId = 105
+                        },
+                        new
+                        {
+                            Id = 106,
+                            AdminRemark = "Seats are full.",
+                            CreatedAt = new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Message = "I need career guidance.",
+                            ProgrammeId = 107,
+                            Status = 2,
+                            UserId = 106
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.SupportQuery", b =>
