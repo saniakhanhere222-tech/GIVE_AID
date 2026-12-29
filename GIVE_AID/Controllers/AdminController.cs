@@ -20,9 +20,56 @@ namespace GIVE_AID.Controllers
 
 
 
-        // /Admin : dashboard page
-        public IActionResult Index() => View();
+        // ==================== DASHBOARD ====================
+        public async Task<IActionResult> Index()
+        {
+            // Only completed donations are counted
+            var success = await dbContext.Donations
+                .Include(d => d.User).Include(d => d.Cause)
+                .Where(d => d.PaymentStatus == PaymentStatus.Success)
+                .OrderByDescending(d => d.CreatedAt)
+                .ToListAsync();
 
+            var model = new DashboardViewModel
+            {
+                Members = await dbContext.Users.CountAsync(u => u.Role == Roles.User),
+                Ngos = await dbContext.Ngos.CountAsync(),
+                ActiveProgrammes = await dbContext.Programmes.CountAsync(p => p.IsActive),
+                TotalDonations = success.Sum(d => d.Amount),
+                LatestDonors = success.Take(5).ToList()
+            };
+
+            // Last 6 months, oldest first
+            for (var i = 5; i >= 0; i--)
+            {
+                var month = DateTime.Now.AddMonths(-i);
+                model.Months.Add(month.ToString("MMM"));
+                model.MonthTotals.Add(success
+                    .Where(d => d.CreatedAt.ToLocalTime().Year == month.Year && d.CreatedAt.ToLocalTime().Month == month.Month)
+                    .Sum(d => d.Amount));
+            }
+
+            // Top 4 causes, the rest become "Others"
+            var causes = success.GroupBy(d => d.Cause!.Name)
+                .Select(g => new { Name = g.Key, Total = g.Sum(d => d.Amount) })
+                .OrderByDescending(x => x.Total).ToList();
+            foreach (var c in causes.Take(4)) { model.CauseNames.Add(c.Name); model.CauseTotals.Add(c.Total); }
+            if (causes.Count > 4) { model.CauseNames.Add("Others"); model.CauseTotals.Add(causes.Skip(4).Sum(x => x.Total)); }
+
+            // Recent activities from donations, new users and programme requests
+            var users = await dbContext.Users.Where(u => u.Role == Roles.User)
+                .OrderByDescending(u => u.CreatedAt).Take(5).ToListAsync();
+            var requests = await dbContext.ProgrammeParticipants.Include(p => p.User)
+                .OrderByDescending(p => p.CreatedAt).Take(5).ToListAsync();
+
+            model.Activities = success.Take(5)
+                .Select(d => new ActivityItem("bi-gift-fill", $"New donation of PKR {d.Amount:N0}", d.CreatedAt))
+                .Concat(users.Select(u => new ActivityItem("bi-person-plus-fill", $"New user: {u.FullName}", u.CreatedAt)))
+                .Concat(requests.Select(p => new ActivityItem("bi-people-fill", $"Programme request from {p.User?.FullName}", p.CreatedAt)))
+                .OrderByDescending(a => a.When).Take(5).ToList();
+
+            return View(model);
+        }
         // ========== LIST ==========
 
         [HttpGet]
@@ -636,6 +683,77 @@ namespace GIVE_AID.Controllers
 
             return RedirectToAction(nameof(Members));
         }
+
+
+        // ==================== QUERY MANAGEMENT ====================
+        // FEATURE: Display all received support queries
+
+        [HttpGet]
+        public async Task<IActionResult> Queries()
+        {
+            var queries = await dbContext.SupportQueries
+                .OrderByDescending(q => q.CreatedAt)
+                .ToListAsync();
+
+            var viewModel = new QueryManagementViewModel
+            {
+                Queries = queries,
+                TotalQueries = queries.Count,
+                OpenQueries = queries.Count(q => q.Status == QueryStatus.Open),
+                RepliedQueries = queries.Count(q => q.Status == QueryStatus.Replied)
+            };
+
+            return View(viewModel);
+        }
+
+        // Reply to support query
+        // FEATURE: Save admin reply and prepare email
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ReplyQuery(int id, string reply)
+        {
+            if (string.IsNullOrWhiteSpace(reply))
+            {
+                TempData["Error"] = "Please enter a reply.";
+                return RedirectToAction(nameof(Queries));
+            }
+
+            var query = await dbContext.SupportQueries
+                .FirstOrDefaultAsync(q => q.Id == id);
+
+            if (query == null)
+            {
+                TempData["Error"] = "Query not found.";
+                return RedirectToAction(nameof(Queries));
+            }
+
+            if (query.Status == QueryStatus.Replied)
+            {
+                TempData["Error"] = "This query has already been replied to.";
+                return RedirectToAction(nameof(Queries));
+            }
+
+            query.Reply = reply.Trim();
+            query.Status = QueryStatus.Replied;
+            query.RepliedAt = DateTime.UtcNow;
+
+            await dbContext.SaveChangesAsync();
+
+            // Prepare email details
+            TempData["EmailTo"] = query.Email;
+            TempData["EmailSubject"] = $"RE: GIVE-AID Support Query - {query.Subject}";
+
+            TempData["EmailBody"] =
+                $"Dear {query.Name},\n\n" +
+                $"{reply.Trim()}\n\n" +
+                "Regards,\nGIVE-AID Support Team";
+
+            TempData["Success"] = "Reply saved successfully. Your email application will open.";
+
+            return RedirectToAction(nameof(Queries));
+        }
+
 
 
 

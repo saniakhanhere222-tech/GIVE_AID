@@ -1,5 +1,108 @@
-﻿@{
+﻿@model GIVE_AID.Models.DashboardViewModel
+@{
     ViewData["Title"] = "Dashboard";
 }
 
-<p>Welcome to the GIVE_AID Admin Dashboard.</p>
+<div class="pg">
+
+    @* ---------- BREADCRUMB ---------- *@
+    <div class="pg-crumb">
+        <a asp-action="Index"><i class="bi bi-house-door-fill"></i></a>
+        <i class="bi bi-chevron-right"></i><span>Admin Panel</span>
+        <i class="bi bi-chevron-right"></i><strong>Dashboard</strong>
+    </div>
+
+
+    <section class="pg-banner">
+        <img src="~/images/admin_dashboard/index_banner_logo.png" alt="" class="pg-banner-icon dash-banner-icon"  />
+        <div class="pg-banner-text">
+            <h1>Welcome Back, Admin!</h1>
+            <p>Here is what is happening with GIVE-AID today.</p>
+        </div>
+    </section>
+
+    <div class="pg-stats four">
+        <div class="pg-stat green"><i class="bi bi-people-fill"></i><div><h2>@Model.Members.ToString("N0")</h2><p>Total Members</p></div></div>
+        <div class="pg-stat green"><i class="bi bi-building-fill"></i><div><h2>@Model.Ngos</h2><p>Registered NGOs</p></div></div>
+        <div class="pg-stat green"><i class="bi bi-heart-fill"></i><div><h2>PKR @Model.TotalDonations.ToString("N0")</h2><p>Total Donations</p></div></div>
+        <div class="pg-stat green"><i class="bi bi-calendar-check-fill"></i><div><h2>@Model.ActiveProgrammes</h2><p>Active Programmes</p></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-8">
+            <div class="pg-card mb-3">
+                <div class="pg-card-header"><i class="bi bi-bar-chart-fill"></i> Donations Overview (6 Months)</div>
+                <div class="dash-chart p-3"><canvas id="monthChart"></canvas></div>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <div class="pg-card h-100">
+                        <div class="pg-card-header"><i class="bi bi-heart-fill"></i> Top Donation Causes</div>
+                        <div class="dash-chart p-3"><canvas id="causeChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="pg-card h-100">
+                        <div class="pg-card-header">
+                            <i class="bi bi-people-fill"></i> Latest Donors
+                            <a asp-action="Donations" class="ms-auto text-white">View All</a>
+                        </div>
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                @foreach (var d in Model.LatestDonors)
+                                {
+                                    <tr><td class="ps-3">@d.User?.FullName</td><td>PKR @d.Amount.ToString("N0")</td><td>@d.CreatedAt.ToLocalTime().ToString("MMM dd")</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4">
+            <div class="pg-card mb-3">
+                <div class="pg-card-header"><i class="bi bi-star-fill"></i> Recent Activities</div>
+                <div class="p-3">
+                    @foreach (var a in Model.Activities)
+                    {
+                        <div class="d-flex gap-3 mb-3">
+                            <i class="bi @a.Icon fs-4 text-success"></i>
+                            <div>@a.Text<small class="d-block text-muted">@a.When.ToLocalTime().ToString("MMM dd, yyyy")</small></div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="dash-support">
+                <h2 class="h5">Continue Your Support</h2>
+                <p>Together we can build a kinder world.</p>
+                <a asp-action="Donations" class="btn btn-light btn-sm"><i class="bi bi-heart-fill text-success"></i> Add Donation</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        // Line chart: monthly donations
+        new Chart(document.getElementById('monthChart'), {
+            type: 'line',
+            data: {
+                labels: @Json.Serialize(Model.Months),
+                datasets: [{ label: 'PKR', data: @Json.Serialize(Model.MonthTotals), borderColor: '#1b7e3c', backgroundColor: 'rgba(27,126,60,.12)', fill: true, tension: .3 }]
+            },
+            options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Donut chart: top causes
+        new Chart(document.getElementById('causeChart'), {
+            type: 'doughnut',
+            data: {
+                labels: @Json.Serialize(Model.CauseNames),
+                datasets: [{ data: @Json.Serialize(Model.CauseTotals), backgroundColor: ['#14632f', '#1b7e3c', '#3fa65c', '#7cc98f', '#c5e8cd'] }]
+            },
+            options: { maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+        });
+    </script>
+}

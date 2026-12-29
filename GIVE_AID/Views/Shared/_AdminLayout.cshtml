@@ -96,7 +96,8 @@
                     <span>Members Management</span>
                 </a>
 
-                <a class="admin-link" href="#">
+                <a class="admin-link @(action == "Queries" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Queries">
                     <i class="bi bi-envelope-fill"></i>
                     <span>Queries Management</span>
                 </a>
@@ -155,16 +156,9 @@
             <!-- TOPBAR -->
             <header class="admin-topbar">
 
-                <div class="admin-topbar-left">
+                <button type="button" class="btn p-0 js-menu" aria-label="Toggle sidebar">
                     <i class="bi bi-list admin-menu-icon"></i>
-
-                    <div class="admin-search">
-                        <input type="search"
-                               placeholder="Search anything..." />
-
-                        <i class="bi bi-search"></i>
-                    </div>
-                </div>
+                </button>
 
                 <div class="admin-topbar-right">
 

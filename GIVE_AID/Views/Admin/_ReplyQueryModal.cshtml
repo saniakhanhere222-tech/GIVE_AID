@@ -1,0 +1,104 @@
+﻿@model GIVE_AID.Models.Entities.SupportQuery
+
+<div class="modal fade"
+     id="replyQuery_@Model.Id"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <form asp-controller="Admin"
+              asp-action="ReplyQuery"
+              method="post"
+              class="modal-content">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            @* ---------- HEADER ---------- *@
+            <div class="modal-header pg-card-header">
+
+                <h5 class="modal-title text-white">
+                    <i class="bi bi-reply-fill"></i>
+                    Reply to Query
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            @* ---------- BODY ---------- *@
+            <div class="modal-body d-grid gap-3">
+
+                <div>
+                    <label class="form-label">Recipient Email</label>
+
+                    <input type="email"
+                           class="pg-input"
+                           value="@Model.Email"
+                           readonly />
+                </div>
+
+                <div>
+                    <label class="form-label">Subject</label>
+
+                    <input type="text"
+                           class="pg-input"
+                           value="@Model.Subject"
+                           readonly />
+                </div>
+
+                <div>
+                    <label class="form-label">Original Query</label>
+
+                    <textarea class="pg-input query-message-value"
+                              rows="4"
+                              readonly>@Model.Message</textarea>
+                </div>
+
+                <div>
+                    <label class="form-label" for="reply_@Model.Id">
+                        Your Reply
+                    </label>
+
+                    <textarea id="reply_@Model.Id"
+                              name="reply"
+                              class="pg-input query-message-value"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="Write your response here..."
+                              required></textarea>
+                </div>
+
+                <small class="text-muted">
+                    <i class="bi bi-info-circle"></i>
+                    Your reply will be saved and your default email
+                    application will open so you can send it.
+                </small>
+
+            </div>
+
+            @* ---------- FOOTER ---------- *@
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="pg-btn">
+                    <i class="bi bi-send"></i> Save & Reply
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

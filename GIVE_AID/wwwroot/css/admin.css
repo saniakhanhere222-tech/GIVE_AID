@@ -210,48 +210,8 @@
     gap: 25px;
 }
 
-.admin-menu-icon {
-    color: var(--heading-color);
-    font-size: 27px;
-    cursor: pointer;
-}
 
-.admin-search {
-    width: 450px;
-    max-width: 45vw;
-    height: 42px;
-    position: relative;
-}
 
-    .admin-search input {
-        width: 100%;
-        height: 100%;
-        padding: 0 42px 0 17px;
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-pill);
-        background: #F8F9F8;
-        color: var(--text-color);
-        font-family: var(--font-primary);
-        font-size: 13px;
-        outline: none;
-    }
-
-        .admin-search input:focus {
-            border-color: var(--accent-green);
-        }
-
-        .admin-search input::placeholder {
-            color: var(--muted-color);
-        }
-
-    .admin-search i {
-        position: absolute;
-        right: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--text-color);
-        font-size: 17px;
-    }
 
 .admin-notification {
     position: relative;
@@ -384,9 +344,7 @@
         gap: 15px;
     }
 
-    .admin-search {
-        width: 200px;
-    }
+    
 
     .admin-profile span {
         display: none;
@@ -440,15 +398,8 @@
         gap: 12px;
     }
 
-    .admin-menu-icon {
-        font-size: 23px;
-    }
-
-    .admin-search {
-        width: min(42vw, 200px);
-        max-width: none;
-        height: 36px;
-    }
+  
+  
 
         .admin-search input {
             font-size: 11px;
@@ -1151,5 +1102,82 @@ textarea.pg-input {
         grid-column: auto;
     }
 }
+/* ============Query Details Modal============ */
+
+.query-details-modal .query-message-value {
+    height: auto;
+    min-height: 110px;
+    padding: 10px 12px;
+    resize: none;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    background: #fff;
+}
+
+/*================== Admin Dashboard index.cshtml ============== */
+.dash-chart {
+    position: relative;
+    height: 260px;
+}
+
+.dash-support {
+    padding: 24px;
+    border-radius: 10px;
+    color: #fff;
+    background: #14632f url('/images/admin_dashboard/support_card.png') right bottom / auto 100% no-repeat;
+}
+
+    /* Dashboard fixes */
+    .dash-support h2, .dash-support p {
+        color: #fff;
+    }
+
+.pg-banner-icon.dash-banner-icon {
+    width: 150px;
+    height: 140px;
+}
+
+@media (max-width: 768px) {
+    .pg-banner-icon.dash-banner-icon {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* =============== Collapsed sidebar (header hamburger) =============== */
+/* Hamburger button */
+.js-menu {
+    color: var(--heading-color);
+    font-size: 27px;
+    line-height: 1;
+}
+
+/* Smooth animation */
+.admin-sidebar {
+    transition: transform .3s ease;
+}
+
+.admin-main {
+    transition: margin-left .3s ease, width .3s ease;
+}
+
+/* Collapsed state */
+.admin-wrapper.collapsed .admin-sidebar {
+    transform: translateX(-100%);
+}
+
+.admin-wrapper.collapsed .admin-main {
+    width: 100%;
+    margin-left: 0;
+}
+
+/* Mobile: the sidebar is part of the page, so hide it */
+@media (max-width: 576px) {
+    .admin-wrapper.collapsed .admin-sidebar {
+        display: none;
+    }
+}
+
+
 
 

@@ -20,3 +20,8 @@ function filterRows() {
 
 search?.addEventListener('input', filterRows);
 status?.addEventListener('change', filterRows);
+
+// ======Hamburger: show or hide the sidebar ===========
+document.querySelector('.js-menu')?.addEventListener('click', () => {
+    document.querySelector('.admin-wrapper').classList.toggle('collapsed');
+});

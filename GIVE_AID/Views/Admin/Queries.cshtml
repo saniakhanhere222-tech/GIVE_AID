@@ -1,0 +1,204 @@
+﻿@using GIVE_AID.Models.Entities
+@model GIVE_AID.Models.QueryManagementViewModel
+
+@{
+    ViewData["Title"] = "Queries Management";
+    var number = 1;
+}
+
+<div class="pg">
+
+    @* ---------- Banner ---------- *@
+    <section class="pg-banner">
+        <img src="~/images/admin_dashboard/banner_icon.png"
+             alt=""
+             class="pg-banner-icon" />
+
+        <div class="pg-banner-text">
+            <h1>Queries Management</h1>
+            <p>View and respond to support queries received from users.</p>
+        </div>
+    </section>
+
+    @* ---------- Summary Cards ---------- *@
+    <div class="pg-stats three">
+
+        <div class="pg-stat green">
+            <i class="bi bi-chat-left-text-fill"></i>
+            <div>
+                <h2>@Model.TotalQueries</h2>
+                <p>Total Queries</p>
+            </div>
+        </div>
+
+        <div class="pg-stat yellow">
+            <i class="bi bi-envelope-open-fill"></i>
+            <div>
+                <h2>@Model.OpenQueries</h2>
+                <p>Open Queries</p>
+            </div>
+        </div>
+
+        <div class="pg-stat blue">
+            <i class="bi bi-envelope-check-fill"></i>
+            <div>
+                <h2>@Model.RepliedQueries</h2>
+                <p>Replied Queries</p>
+            </div>
+        </div>
+
+    </div>
+
+    @* ---------- Search and Filter ---------- *@
+    <div class="pg-filters">
+
+        <input type="search"
+               class="js-search"
+               placeholder="Search name, email or message..." />
+
+        <select class="js-status">
+            <option value="">All Status</option>
+            <option value="Open">Open</option>
+            <option value="Replied">Replied</option>
+        </select>
+
+    </div>
+
+    @* ---------- Queries Table ---------- *@
+    <section class="pg-card">
+
+        <div class="pg-card-header">
+            <i class="bi bi-envelope-fill"></i> Received Queries
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="pg-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date Received</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var query in Model.Queries)
+                    {
+                        <tr class="js-row"
+                            data-text="@($"{query.Name} {query.Email} {query.Message}".ToLower())"
+                            data-status="@query.Status">
+
+                            <td>@(number++)</td>
+
+                            <td>
+                                <strong>@query.Name</strong>
+                            </td>
+
+                            <td>@query.Email</td>
+
+                            <td>@query.Subject</td>
+
+                            <td>
+                                @(query.Message.Length > 40
+                                                            ? query.Message.Substring(0, 40) + "..."
+                                                            : query.Message)
+                        </td>
+
+                            <td>
+                                @query.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")
+                            </td>
+
+                            <td>
+                                <span class="pg-status @(query.Status == QueryStatus.Open ? "pending" : "active")">
+                                    @query.Status
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+
+                                    @* View Query *@
+                                    <button type="button"
+                                            class="pg-btn small"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#viewQuery_@query.Id">
+                                        <i class="bi bi-eye"></i> View
+                                    </button>
+
+                                    @* Reply Query *@
+                                @if (query.Status == QueryStatus.Open)
+                                    {
+                                        <button type="button"
+                                                class="pg-btn small"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#replyQuery_@query.Id">
+                                            <i class="bi bi-reply"></i> Reply
+                                        </button>
+                                    }
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+
+                    @if (!Model.Queries.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                No queries received yet.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <p class="pg-count js-count">
+        Showing @Model.Queries.Count of @Model.Queries.Count records
+    </p>
+
+</div>
+
+@* ---------- Query Modals ---------- *@
+@section Scripts {
+
+    @foreach (var query in Model.Queries)
+    {
+        <partial name="_ViewQueryModal" model="query" />
+
+        @if (query.Status == QueryStatus.Open)
+        {
+            <partial name="_ReplyQueryModal" model="query" />
+        }
+    }
+
+    @* ---------- Open Email Application After Reply ---------- *@
+    @if (TempData["EmailTo"] != null)
+    {
+        <script>
+            const emailTo = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EmailTo"]));
+            const emailSubject = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EmailSubject"]));
+            const emailBody = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["EmailBody"]));
+
+            const mailtoUrl = "mailto:" + encodeURIComponent(emailTo)
+                + "?subject=" + encodeURIComponent(emailSubject)
+                + "&body=" + encodeURIComponent(emailBody);
+
+            window.location.href = mailtoUrl;
+        </script>
+    }
+}

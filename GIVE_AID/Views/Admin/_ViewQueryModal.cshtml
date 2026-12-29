@@ -1,0 +1,116 @@
+﻿@model GIVE_AID.Models.Entities.SupportQuery
+
+<div class="modal fade query-details-modal"
+     id="viewQuery_@Model.Id"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content">
+
+            @* ---------- HEADER ---------- *@
+            <div class="modal-header pg-card-header">
+
+                <h5 class="modal-title text-white">
+                    <i class="bi bi-chat-left-text"></i>
+                    Query Details
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            @* ---------- BODY ---------- *@
+            <div class="modal-body d-grid gap-3">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Name</label>
+                        <input type="text"
+                               class="pg-input"
+                               value="@Model.Name"
+                               readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email Address</label>
+                        <input type="text"
+                               class="pg-input"
+                               value="@Model.Email"
+                               readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Subject</label>
+                        <input type="text"
+                               class="pg-input"
+                               value="@Model.Subject"
+                               readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Date Received</label>
+                        <input type="text"
+                               class="pg-input"
+                               value="@Model.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")"
+                               readonly />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Message</label>
+                        <textarea class="pg-input query-message-value"
+                                  rows="4"
+                                  readonly>@Model.Message</textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Status</label>
+                        <div>
+                            <span class="pg-status @(Model.Status == GIVE_AID.Models.Entities.QueryStatus.Open ? "pending" : "active")">
+                                @Model.Status
+                            </span>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Reply))
+                    {
+                        <div class="col-12">
+                            <label class="form-label">Admin Reply</label>
+                            <textarea class="pg-input query-message-value"
+                                  rows="4"
+                                  readonly>@Model.Reply</textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Replied At</label>
+                            <input type="text"
+                                   class="pg-input"
+                                   value="@(Model.RepliedAt?.ToLocalTime().ToString("MMM dd, yyyy") ?? "Not available")"
+                                   readonly />
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+            @* ---------- FOOTER ---------- *@
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -204,5 +204,97 @@ public class ApplicationDbContext : DbContext
             new Donation { Id = 106, UserId = 106, CauseId = 105, Amount = 15000m, PaymentMethod = PaymentMethod.EasyPaisa, PaymentStatus = PaymentStatus.Failed, TransactionReference = "SEED-000106", CreatedAt = new DateTime(2026, 12, 20, 12, 0, 0) }
         );
 
+
+        // Support Queries seed data
+        b.Entity<SupportQuery>().HasData(
+
+            // Open Queries
+            new SupportQuery
+            {
+                Id = 101,
+                UserId = 101,
+                Name = "Ayesha Khan",
+                Email = "ayesha@seed.example.com",
+                Subject = HelpCategory.DonationsAndPayments,
+                Message = "I made a donation but have not received any confirmation. Can you please check my payment?",
+                Status = QueryStatus.Open,
+                Reply = null,
+                RepliedAt = null,
+                CreatedAt = new DateTime(2026, 12, 10, 10, 30, 0)
+            },
+
+            new SupportQuery
+            {
+                Id = 102,
+                UserId = 102,
+                Name = "Muhammad Ali",
+                Email = "ali@seed.example.com",
+                Subject = HelpCategory.AccountAndRegistration,
+                Message = "I am unable to log in to my account. Please guide me on how to reset my password.",
+                Status = QueryStatus.Open,
+                Reply = null,
+                RepliedAt = null,
+                CreatedAt = new DateTime(2026, 12, 12, 11, 0, 0)
+            },
+
+            new SupportQuery
+            {
+                Id = 103,
+                UserId = null,
+                Name = "Hassan Ahmed",
+                Email = "hassan@example.com",
+                Subject = HelpCategory.NgoProgrammes,
+                Message = "I would like to know how I can participate in your NGO programmes as a volunteer.",
+                Status = QueryStatus.Open,
+                Reply = null,
+                RepliedAt = null,
+                CreatedAt = new DateTime(2026, 12, 15, 9, 15, 0)
+            },
+
+            // Replied Queries
+            new SupportQuery
+            {
+                Id = 104,
+                UserId = 103,
+                Name = "Sara Ahmed",
+                Email = "sara@seed.example.com",
+                Subject = HelpCategory.GeneralQueries,
+                Message = "I want to know more about the mission and activities of GIVE-AID.",
+                Status = QueryStatus.Replied,
+                Reply = "Thank you for contacting GIVE-AID. We work with NGOs to support communities through education, healthcare and other welfare programmes.",
+                RepliedAt = new DateTime(2026, 12, 18, 12, 0, 0),
+                CreatedAt = new DateTime(2026, 12, 16, 10, 0, 0)
+            },
+
+            new SupportQuery
+            {
+                Id = 105,
+                UserId = null,
+                Name = "Zainab Malik",
+                Email = "zainab@example.com",
+                Subject = HelpCategory.DonationsAndPayments,
+                Message = "Which payment methods are available for making donations?",
+                Status = QueryStatus.Replied,
+                Reply = "Thank you for your interest. Currently, you can make donations using Card, JazzCash and EasyPaisa.",
+                RepliedAt = new DateTime(2026, 12, 20, 14, 30, 0),
+                CreatedAt = new DateTime(2026, 12, 17, 13, 0, 0)
+            },
+
+            new SupportQuery
+            {
+                Id = 106,
+                UserId = 104,
+                Name = "Fatima Noor",
+                Email = "fatima@seed.example.com",
+                Subject = HelpCategory.NgoProgrammes,
+                Message = "Are there any women empowerment programmes available in Multan?",
+                Status = QueryStatus.Replied,
+                Reply = "Yes, we have women skills development initiatives. Please visit our Programmes section to explore available opportunities.",
+                RepliedAt = new DateTime(2026, 12, 22, 11, 0, 0),
+                CreatedAt = new DateTime(2026, 12, 19, 9, 30, 0)
+            }
+        );
+
+
     } // OnModelCreating yahan khatam
 }     // class yahan khatam

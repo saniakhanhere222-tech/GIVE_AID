@@ -910,6 +910,78 @@ namespace GIVE_AID.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("SupportQueries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ayesha@seed.example.com",
+                            Message = "I made a donation but have not received any confirmation. Can you please check my payment?",
+                            Name = "Ayesha Khan",
+                            Status = 0,
+                            Subject = 0,
+                            UserId = 101
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CreatedAt = new DateTime(2026, 12, 12, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ali@seed.example.com",
+                            Message = "I am unable to log in to my account. Please guide me on how to reset my password.",
+                            Name = "Muhammad Ali",
+                            Status = 0,
+                            Subject = 1,
+                            UserId = 102
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CreatedAt = new DateTime(2026, 12, 15, 9, 15, 0, 0, DateTimeKind.Unspecified),
+                            Email = "hassan@example.com",
+                            Message = "I would like to know how I can participate in your NGO programmes as a volunteer.",
+                            Name = "Hassan Ahmed",
+                            Status = 0,
+                            Subject = 2
+                        },
+                        new
+                        {
+                            Id = 104,
+                            CreatedAt = new DateTime(2026, 12, 16, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "sara@seed.example.com",
+                            Message = "I want to know more about the mission and activities of GIVE-AID.",
+                            Name = "Sara Ahmed",
+                            RepliedAt = new DateTime(2026, 12, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Reply = "Thank you for contacting GIVE-AID. We work with NGOs to support communities through education, healthcare and other welfare programmes.",
+                            Status = 1,
+                            Subject = 3,
+                            UserId = 103
+                        },
+                        new
+                        {
+                            Id = 105,
+                            CreatedAt = new DateTime(2026, 12, 17, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "zainab@example.com",
+                            Message = "Which payment methods are available for making donations?",
+                            Name = "Zainab Malik",
+                            RepliedAt = new DateTime(2026, 12, 20, 14, 30, 0, 0, DateTimeKind.Unspecified),
+                            Reply = "Thank you for your interest. Currently, you can make donations using Card, JazzCash and EasyPaisa.",
+                            Status = 1,
+                            Subject = 0
+                        },
+                        new
+                        {
+                            Id = 106,
+                            CreatedAt = new DateTime(2026, 12, 19, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            Email = "fatima@seed.example.com",
+                            Message = "Are there any women empowerment programmes available in Multan?",
+                            Name = "Fatima Noor",
+                            RepliedAt = new DateTime(2026, 12, 22, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Reply = "Yes, we have women skills development initiatives. Please visit our Programmes section to explore available opportunities.",
+                            Status = 1,
+                            Subject = 2,
+                            UserId = 104
+                        });
                 });
 
             modelBuilder.Entity("GIVE_AID.Models.Entities.Donation", b =>
