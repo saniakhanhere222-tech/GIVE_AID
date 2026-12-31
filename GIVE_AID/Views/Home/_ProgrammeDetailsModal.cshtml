@@ -1,0 +1,41 @@
+﻿@model GIVE_AID.Models.Entities.Programme
+
+<div class="modal fade" id="programmeModal-@Model.Id" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content programme-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title">@Model.Title</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Url.Content(Model.ImagePath)" alt="@Model.Title" class="programme-modal-img" />
+                }
+
+                <div class="programme-modal-info">
+                    <span><i class="fa-regular fa-calendar-days"></i> @Model.StartDate.ToString("dd MMM yyyy") @(Model.EndDate.HasValue ? "to " + Model.EndDate.Value.ToString("dd MMM yyyy") : "")</span>
+                    <span><i class="fa-solid fa-location-dot"></i> @Model.Location</span>
+                    @if (Model.Ngo != null)
+                    {
+                        <span><i class="fa-solid fa-building"></i> @Model.Ngo.Name</span>
+                    }
+                    @if (Model.Cause != null)
+                    {
+                        <span><i class="fa-solid fa-heart"></i> @Model.Cause.Name</span>
+                    }
+                </div>
+
+                <p class="fw-semibold">@Model.ShortDescription</p>
+                <p class="programme-modal-text">@Model.Description</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                <a asp-controller="Account" asp-action="Login" class="participate-btn">Participate</a>
+            </div>
+        </div>
+    </div>
+</div>

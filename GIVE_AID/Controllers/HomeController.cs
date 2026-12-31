@@ -1,24 +1,65 @@
-using System.Diagnostics;
+using GIVE_AID.Data;
 using GIVE_AID.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace GIVE_AID.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext dbContext;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ApplicationDbContext dbContext)
         {
-            _logger = logger;
+            this.dbContext = dbContext;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
+        {
+            var causes = await dbContext.Causes
+                .Where(c => c.IsActive)
+                .OrderBy(c => c.Id)
+                .Take(6)
+                .ToListAsync();
+
+            ViewBag.Programmes = await dbContext.Programmes
+          .Include(p => p.Ngo)      // NEW
+          .Include(p => p.Cause)    // NEW
+          .Where(p => p.IsActive)
+          .OrderBy(p => p.Id)
+          .Take(3)
+          .ToListAsync();
+
+            return View(causes);
+        }
+
+        public IActionResult Donate()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Payment()
+        {
+            return View();
+        }
+
+        public IActionResult HelpCentre()
+        {
+            return View();
+        }
+
+        public IActionResult AboutUs()
+        {
+            return View();
+        }
+
+        public IActionResult OurPartners()
+        {
+            return View();
+        }
+
+        public IActionResult Contact()
         {
             return View();
         }

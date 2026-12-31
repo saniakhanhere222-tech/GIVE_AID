@@ -1,4 +1,4 @@
-﻿@{
+@{
     var action = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
@@ -136,10 +136,13 @@
 
             <!-- SIDEBAR FOOTER -->
             <div class="admin-sidebar-footer">
-                <a href="#" class="admin-logout">
-                    <i class="bi bi-box-arrow-right"></i>
-                    <span>Logout</span>
-                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="admin-logout w-100 border-0 bg-transparent text-start">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
 
                 <div class="admin-sidebar-message">
                     <i class="bi bi-heart"></i>

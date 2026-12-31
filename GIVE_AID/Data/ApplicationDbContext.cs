@@ -1,4 +1,4 @@
-﻿using GIVE_AID.Models.Entities;
+using GIVE_AID.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace GIVE_AID.Data;
@@ -55,12 +55,12 @@ public class ApplicationDbContext : DbContext
 
         // Causes ka seed data
         b.Entity<Cause>().HasData(
-            new Cause { Id = 101, Name = "Children", Description = "Support underprivileged children for a brighter future.", IsActive = true },
-            new Cause { Id = 102, Name = "Education", Description = "Provide quality education for all.", IsActive = true },
-            new Cause { Id = 103, Name = "Disabled", Description = "Support differently abled individuals.", IsActive = true },
-            new Cause { Id = 104, Name = "Women Empowerment", Description = "Empower women through skills and opportunities.", IsActive = false },
-            new Cause { Id = 105, Name = "Youth Development", Description = "Invest in youth for a better tomorrow.", IsActive = true },
-            new Cause { Id = 106, Name = "Elderly Care", Description = "Care and support for senior citizens.", IsActive = true }
+            new Cause { Id = 101, Name = "Children", Description = "Support children for a brighter future.", IconPath = "fa-solid fa-children", IsActive = true },
+            new Cause { Id = 102, Name = "Education", Description = "Provide quality education for all.", IconPath = "fa-solid fa-book-open", IsActive = true },
+            new Cause { Id = 103, Name = "Disabled", Description = "Support differently abled individuals.", IconPath = "fa-solid fa-wheelchair", IsActive = true },
+            new Cause { Id = 104, Name = "Women Empowerment", Description = "Empower women through opportunities.", IconPath = "fa-solid fa-person-dress", IsActive = true },
+            new Cause { Id = 105, Name = "Youth Development", Description = "Invest in youth for a better tomorrow.", IconPath = "fa-solid fa-people-group", IsActive = true },
+            new Cause { Id = 106, Name = "Elderly Care", Description = "Care and support for senior citizens.", IconPath = "fa-solid fa-person-cane", IsActive = true }
         );
 
         // Programmes ka seed data
@@ -72,7 +72,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 101,
                 Title = "Free Education for Every Child",
                 ShortDescription = "Providing quality education to underprivileged children.",
-                Description = "This programme supports children by providing educational resources, learning facilities and academic guidance.",
+                Description = "This programme supports children by providing educational resources, learning ...",
                 Location = "Karachi, Sindh",
                 StartDate = new DateTime(2026, 1, 10),
                 EndDate = new DateTime(2026, 6, 30),
@@ -85,7 +85,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 102,
                 Title = "Digital Learning Initiative",
                 ShortDescription = "Helping students develop essential digital skills.",
-                Description = "An educational initiative providing computer training and digital learning opportunities to students.",
+                Description = "An educational initiative providing computer training and digital learning ...",
                 Location = "Lahore, Punjab",
                 StartDate = new DateTime(2026, 2, 1),
                 EndDate = new DateTime(2026, 8, 31),
@@ -98,7 +98,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 103,
                 Title = "Accessible Learning Support",
                 ShortDescription = "Creating better learning opportunities for disabled individuals.",
-                Description = "Supporting differently abled individuals through accessible educational resources and learning assistance.",
+                Description = "Supporting differently abled individuals through accessible educational resources ...",
                 Location = "Islamabad, ICT",
                 StartDate = new DateTime(2026, 3, 1),
                 EndDate = null,
@@ -111,7 +111,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 104,
                 Title = "Women Skills Development",
                 ShortDescription = "Empowering women through practical skills and training.",
-                Description = "Providing vocational training and skill development opportunities to help women become financially independent.",
+                Description = "Providing vocational training and skill development opportunities to help women ...",
                 Location = "Multan, Punjab",
                 StartDate = new DateTime(2026, 1, 15),
                 EndDate = new DateTime(2026, 5, 30),
@@ -124,7 +124,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 105,
                 Title = "Youth Leadership Programme",
                 ShortDescription = "Developing leadership and teamwork skills among young people.",
-                Description = "Encouraging young people to participate in community activities and develop leadership abilities.",
+                Description = "Encouraging young people to participate in community activities and develop ...",
                 Location = "Peshawar, KPK",
                 StartDate = new DateTime(2026, 4, 1),
                 EndDate = new DateTime(2026, 9, 30),
@@ -137,7 +137,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 106,
                 Title = "Elderly Care and Support",
                 ShortDescription = "Providing care and assistance to senior citizens.",
-                Description = "Supporting elderly people through community care, essential supplies and social support.",
+                Description = "Supporting elderly people through community care, essential supplies ...",
                 Location = "Karachi, Sindh",
                 StartDate = new DateTime(2026, 2, 15),
                 EndDate = null,
@@ -150,7 +150,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 105,
                 Title = "Youth Career Guidance",
                 ShortDescription = "Helping young people explore career and employment opportunities.",
-                Description = "Providing career counselling, mentorship and professional development guidance to young people.",
+                Description = "Providing career counselling, mentorship and professional development guidance ...",
                 Location = "Lahore, Punjab",
                 StartDate = new DateTime(2026, 5, 1),
                 EndDate = new DateTime(2026, 10, 31),
@@ -163,7 +163,7 @@ public class ApplicationDbContext : DbContext
                 CauseId = 102,
                 Title = "Community Education Workshops",
                 ShortDescription = "Organising educational workshops for local communities.",
-                Description = "Offering community-based educational workshops to improve learning access and awareness.",
+                Description = "Offering community-based educational workshops to improve learning ...",
                 Location = "Multan, Punjab",
                 StartDate = new DateTime(2026, 3, 15),
                 EndDate = new DateTime(2026, 7, 15),

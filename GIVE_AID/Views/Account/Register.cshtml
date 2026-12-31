@@ -1,0 +1,224 @@
+@model GIVE_AID.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/account/register.css"
+          asp-append-version="true" />
+}
+
+<section class="register-section">
+
+    <div class="register-wrapper">
+
+        @* LEFT INFORMATION PANEL *@
+        <div class="register-info">
+
+            <div class="info-content">
+
+                <h2>Why Register with GIVE-AID?</h2>
+
+                <div class="info-underline"></div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <div class="info-text">
+                        <h4>Make an Impact</h4>
+                        <p>Your support helps bring hope to those in need.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="info-text">
+                        <h4>Get Involved</h4>
+                        <p>Join our community and contribute to meaningful change.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+
+                    <div class="info-text">
+                        <h4>Stay Updated</h4>
+                        <p>Receive news, events and activities.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+
+                    <div class="info-text">
+                        <h4>Be a Part of Change</h4>
+                        <p>Together we can build a kinder, healthier world.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        @* RIGHT REGISTER FORM *@
+        <div class="register-form-panel">
+
+            @* FORM HEADING *@
+            <div class="form-heading">
+
+                <div class="heading-icon">
+                    <i class="bi bi-person-fill-add"></i>
+                </div>
+
+                <div class="heading-content">
+                    <h1>Create Your Account</h1>
+                    <p>Join GIVE-AID and be part of a better tomorrow.</p>
+                </div>
+
+            </div>
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="text-danger mb-2"></div>
+
+                <div class="row g-3">
+
+                    @* FULL NAME *@
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name <span>*</span></label>
+                        <div class="input-group custom-input">
+                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                            <input asp-for="FullName" type="text" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+
+                    @* EMAIL *@
+                    <div class="col-md-6">
+                        <label class="form-label">Email Address <span>*</span></label>
+                        <div class="input-group custom-input">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+
+                    @* PHONE *@
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number <span>*</span></label>
+                        <div class="input-group custom-input">
+                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                            <input asp-for="Phone" type="tel" class="form-control" placeholder="Enter your phone number" required>
+                        </div>
+                    </div>
+
+                    @* PASSWORD *@
+                    <div class="col-md-6">
+                        <label class="form-label">Password <span>*</span></label>
+                        <div class="input-group custom-input">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input asp-for="Password" type="password" id="password" class="form-control" placeholder="Create a password" required>
+
+                            <button type="button" class="input-group-text eye-btn" onclick="togglePassword('password', this)">
+                                <i class="bi bi-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    @* CONFIRM PASSWORD *@
+                    <div class="col-md-6">
+                        <label class="form-label">Confirm Password <span>*</span></label>
+                        <div class="input-group custom-input">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input asp-for="ConfirmPassword" type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+
+                            <button type="button" class="input-group-text eye-btn" onclick="togglePassword('confirmPassword', this)">
+                                <i class="bi bi-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    @* USER TYPE *@
+                    <div class="col-12">
+                        <label class="form-label">Select User Type <span>*</span></label>
+                        <div class="input-group custom-input">
+                            <span class="input-group-text"><i class="bi bi-people-fill"></i></span>
+                            <select asp-for="UserType" class="form-select" required>
+                                <option value="" selected disabled>Select User Type</option>
+                                <option value="Individual">Individual</option>
+                                <option value="NGO Representative">NGO Representative</option>
+                                <option value="Volunteer">Volunteer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                @* TERMS AND CONDITIONS *@
+                <div class="terms-check">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the
+                        <a href="#">Terms & Conditions</a>
+                        and
+                        <a href="#">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                @* CREATE ACCOUNT BUTTON *@
+                <button type="submit" class="register-btn">
+                    <i class="bi bi-person-fill-add"></i>
+                    <span>Create Account</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+                @* LOGIN LINK *@
+                <div class="login-link">
+                    <div class="or-divider">
+                        <span></span>
+                        <p>OR</p>
+                        <span></span>
+                    </div>
+
+                    <p class="login-text">
+                        Already have an account?
+                        <a asp-controller="Account" asp-action="Login">Login here</a>
+                    </p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    function togglePassword(id, button) {
+        const input = document.getElementById(id);
+        const icon = button.querySelector("i");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        }
+        else {
+            input.type = "password";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+        }
+    }
+</script>

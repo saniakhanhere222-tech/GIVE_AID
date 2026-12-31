@@ -1,12 +1,14 @@
-﻿using GIVE_AID.Data;                 // ApplicationDbContext
+using GIVE_AID.Data;                 // ApplicationDbContext
 using GIVE_AID.Models;               // AddNgoViewModel
 using GIVE_AID.Models.Entities;      // Ngo model
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;      // Controller, IActionResult
 using Microsoft.EntityFrameworkCore; // AnyAsync, ToListAsync
 
 namespace GIVE_AID.Controllers
 {
     // Admin ke pages ki requests ye controller handle karta hai
+    [Authorize(Roles = Roles.Admin)]
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext dbContext;

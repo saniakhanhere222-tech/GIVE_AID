@@ -1,0 +1,144 @@
+@model GIVE_AID.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/account/login.css"
+          asp-append-version="true" />
+}
+
+<main class="login-page">
+
+    <!-- Main Login Container -->
+    <div class="login-container">
+        <div class="row g-0 h-100">
+
+            <!-- LEFT IMAGE SECTION -->
+            <div class="col-lg-5">
+                <div class="login-left">
+                    <!-- Logo Image -->
+                    <div class="brand-logo">
+                        <img src="~/images/white-logo.png" alt="Give Aid Logo" class="logo-img">
+                    </div>
+
+                    <!-- Handwritten Text -->
+                    <div class="left-message">
+                        <span class="quote-mark">“</span>
+                        <h2>Together <br> for a Better <br> Tomorrow</h2>
+                        <div class="message-underline"></div>
+                        <i class="bi bi-heart heart-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT LOGIN FORM -->
+            <div class="col-lg-7">
+                <div class="login-right">
+
+                    <!-- Login Heading -->
+                    <div class="login-heading">
+                        <div class="user-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <div class="heading-content">
+                            <h1>Login to<span>Your Account</span></h1>
+                            <p>
+                                Access your account to manage your donations,
+                                <br class="desktop-break">
+                                track your contributions and more.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Heading Green Line -->
+                    <div class="heading-line"></div>
+
+                    <!-- Login Form -->
+                    <form asp-controller="Account" asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                        <div asp-validation-summary="All" class="text-danger mb-2"></div>
+
+                        <!-- Email Address -->
+                        <div class="form-group-custom">
+                            <i class="bi bi-envelope-fill input-icon"></i>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="Email Address"
+                                   autocomplete="email" required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group-custom">
+                            <i class="bi bi-lock-fill input-icon"></i>
+                            <input asp-for="Password" type="password" id="password" class="form-control" placeholder="Password"
+                                   autocomplete="current-password" required>
+                            <i class="bi bi-eye-slash-fill password-toggle" id="togglePassword"></i>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input asp-for="RememberMe" type="checkbox">
+                                <span>Remember Me</span>
+                            </label>
+                            <a class="forgot-link" href="#">Forgot Password?</a>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button type="submit" class="login-btn">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            <span>Login Now</span>
+                        </button>
+                    </form>
+
+                    <!-- OR Divider -->
+                    <div class="or-divider">
+                        <span></span>
+                        <p>OR</p>
+                        <span></span>
+                    </div>
+
+                    <!-- Social Login Buttons -->
+                    <div class="social-login">
+                        <a class="social-btn" href="#">
+                            <i class="bi bi-google google-icon"></i>
+                            <span>Continue with Google</span>
+                        </a>
+
+                        <a class="social-btn" href="#">
+                            <i class="bi bi-facebook facebook-icon"></i>
+                            <span>Continue with Facebook</span>
+                        </a>
+                    </div>
+
+                    <!-- Register Link -->
+                    <div class="register-text">
+                        <span>Don't have an account?</span>
+                        <a asp-controller="Account" asp-action="Register"> Register Here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Password Show / Hide -->
+<script>
+    const togglePassword = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+        if (password.type === "password") {
+            password.type = "text";
+            this.classList.remove("bi-eye-slash-fill");
+            this.classList.add("bi-eye-fill");
+        } else {
+            password.type = "password";
+            this.classList.remove("bi-eye-fill");
+            this.classList.add("bi-eye-slash-fill");
+        }
+    });
+</script>

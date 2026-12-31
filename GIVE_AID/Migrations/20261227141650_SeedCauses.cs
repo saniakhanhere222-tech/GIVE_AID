@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -17,12 +17,12 @@ namespace GIVE_AID.Migrations
                 columns: new[] { "Id", "Description", "IconPath", "ImagePath", "IsActive", "Name" },
                 values: new object[,]
                 {
-                    { 101, "Support underprivileged children for a brighter future.", null, null, true, "Children" },
-                    { 102, "Provide quality education for all.", null, null, true, "Education" },
-                    { 103, "Support differently abled individuals.", null, null, true, "Disabled" },
-                    { 104, "Empower women through skills and opportunities.", null, null, false, "Women Empowerment" },
-                    { 105, "Invest in youth for a better tomorrow.", null, null, true, "Youth Development" },
-                    { 106, "Care and support for senior citizens.", null, null, true, "Elderly Care" }
+                    { 101, "Support underprivileged children for a brighter future.", "fa-solid fa-children", null, true, "Children" },
+                    { 102, "Provide quality education for all.", "fa-solid fa-book-open", null, true, "Education" },
+                    { 103, "Support differently abled individuals.", "fa-solid fa-wheelchair", null, true, "Disabled" },
+                    { 104, "Empower women through skills and opportunities.", "fa-solid fa-person-dress", null, true, "Women Empowerment" },
+                    { 105, "Invest in youth for a better tomorrow.", "fa-solid fa-people-group", null, true, "Youth Development" },
+                    { 106, "Care and support for senior citizens.", "fa-solid fa-person-cane", null, true, "Elderly Care" }
                 });
         }
 
